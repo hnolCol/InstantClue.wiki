@@ -1,6 +1,4 @@
 Welcome to the Instant Clue wiki!
 
 
-For tutorials please visit: http://www.instantclue.uni-koeln.de
-
-The code is frequently updated to increase readability. Stay tuned.
+For tutorials please visit: https://hnolcol.github.io/instantclue/
