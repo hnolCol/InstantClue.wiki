@@ -13,6 +13,14 @@ On the left side of the GUI you will find several boxes that can be closed and o
 
 ## Live Graph
 
+The LiveGraph widget is used to display a current selection of data. The following steps are required:
+* Add data to the LiveGraph: Drag & Drop columns from the [Numeric Floats Box](https://github.com/hnolCol/instantclue/wiki/Graphical-User-Interface#Data) on the LiveGraph. 
+* Choose the plot type that you would like to use for visualisation. 
+* The LiveGraph widgets responds to selection of data in 
+   * Graph (Scatter, hierarchical clustering)
+   * Quick Select Widget (see above)
+   * Data View (see above)
+
 ## Analysis
 
 
