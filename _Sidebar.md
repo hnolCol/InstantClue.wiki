@@ -1,3 +1,6 @@
-* [Home](https://github.com/hnolCol/instantclue/wiki/Welcome)
+* [Welcome](https://github.com/hnolCol/instantclue/wiki/Welcome)
   * [Installation](https://github.com/hnolCol/instantclue/wiki/Installation)
   * [Graphical User Interface](https://github.com/hnolCol/instantclue/wiki/Graphical-User-Interface)
+  
+
+
