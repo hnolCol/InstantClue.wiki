@@ -5,7 +5,7 @@ On the left side of the GUI you will find several boxes that can be closed and o
 ### Content
 * [Data Frame](https://github.com/hnolCol/instantclue/wiki/Graphical-User-Interface#data--and--analysis--frame) 
 * [Slice & Marks](https://github.com/hnolCol/instantclue/wiki/Graphical-User-Interface#slice--marks-frame) 
-* [Receiver Boxes & Main Figure](https://github.com/hnolCol/instantclue/wiki/Graphical-User-Interface#receiver--boxes--and--main--figure--frame) 
+* [Receiver Boxes & Main Figure](https://github.com/hnolCol/instantclue/wiki/Graphical-User-Interface#receiver-boxes-and-main-figure-frame) 
 
 # Data and Analysis Frame 
 
