@@ -26,6 +26,10 @@ Additionally to the two modes, the Quick Select can also read data in different 
 * Raw values; each single row of the data will be displayed in the QuickSelect view. Duplicates are not filtered out and the data are not sorted in any way. This mode is suitable to annotate or mask single rows. Example: you have created a fantastic scatter plot and want to display a specific entry such as a protein. 
 * Unique values with split string
 
+The image below indicates the functionality of the individual buttons
+
+
+<img src="https://github.com/hnolCol/instantclue/blob/master/img/QuickSelectDesc.png" height="50%" width="50%">
 ### Context menu 
 
 
