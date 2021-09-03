@@ -2,6 +2,8 @@ In this section, we will explore the graphical user interface (GUI) of InstantCl
 
 On the left side of the GUI you will find several boxes that can be closed and open to ensure good visibility. The image below indicates the areas, each of which will be discussed below.
 
+# Data Frame 
+
 ## Load & Save Data
 
 The Load & Save Data box contains widgets to load files (txt, tsv, csv, xlsx files). Additionally, you can save and load InstantClue sessions.
@@ -65,5 +67,18 @@ The LiveGraph widget is used to display a current selection of data(see image be
    * Data View (see above)
 
 ## Analysis
+
+
+
+# Slice & Marks Frame
+
+
+
+# Receiver Boxes and Main Figure Frame
+
+
+# Plot option Frame
+
+
 
 
