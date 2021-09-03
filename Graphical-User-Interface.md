@@ -4,6 +4,12 @@ On the left side of the GUI you will find several boxes that can be closed and o
 
 ## Load & Save Data
 
+The Load & Save Data box contains widgets to load files (txt, tsv, csv, xlsx files). Additionally, you can save and load InstantClue sessions.
+Additionally, you can view the data in a spread sheet format (see image below). 
+
+<img src="https://github.com/hnolCol/instantclue/blob/master/img/LoadSaveDataDesc.png" height="50%" width="50%">
+
+
 ## Data
 
 ## Quick Select
@@ -46,8 +52,12 @@ The below shows in the interaction with the LiveGraph Widget as well as the Grap
 
 ## Live Graph
 
-The LiveGraph widget is used to display a current selection of data. The following steps are required:
+The LiveGraph widget is used to display a current selection of data(see image below). The dashed line describes the median of the utilised data, the dark grey are indicates the the inter quantile range (IQR) between the 25% and 75% quantile. Additionally, the minimum and maximum values are shown by a light grey area. Of note, no filtering for outliers is performed and therefore the light grey area min/max values might not be identical to min/max values shown in standard boxplot. The following steps are required:
 * Add data to the LiveGraph: Drag & Drop columns from the [Numeric Floats Box](https://github.com/hnolCol/instantclue/wiki/Graphical-User-Interface#Data) on the LiveGraph. 
+
+<img src="https://github.com/hnolCol/instantclue/blob/master/img/LiveGraphDesc.png" height="50%" width="50%">
+
+
 * Choose the plot type that you would like to use for visualisation. 
 * The LiveGraph widgets responds to selection of data in 
    * Graph (Scatter, hierarchical clustering)
