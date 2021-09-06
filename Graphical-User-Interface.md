@@ -78,6 +78,13 @@ The LiveGraph widget is used to display a current selection of data(see image be
 
 # Slice & Marks Frame
 
+The so called slice & marks frame/box contains an icon collection called "Slice data" in the top row, which can be used to slice and select data. The functionality is as follows:
+* Select: Click opens a context menu that allows for selection of a size that is used for hover selection in specific plot types (such as scatter plot and hierarchical clustering). Users can choose from:
+  * Point Selection (single point/data row selection)
+  * Rectangle Selection (small (2%), middle (5%), huge (10%) and extra huge (15%). The per cent indicates the size of the rectangle given as a fraction of the axis (x and y axis). Therefore, the width and height are equal in terms of pixels but not in terms of data range. 
+* Split Data: Icon with a filter and 3 equally sized rectangles indicating that the dataset will be split based on categorical values in a column. To perform the data split, drag a **categorical** column on to the icon. The following will be performed: Find all unique categories in the specific column, split the data set based on those categories (unique values) and them to the Data Frame Selection. Example: Load from the example data the famous Iris.txt dataset. Drag the column "class" onto the split data icon. The column contains three unique classes of the iris flower: Iris-setosa, Iris-versicolor, and Iris-virginica. The data will be split by the unique values into three new data frames. 
+**Important note**: In InstantClue the categorical value "-" will be treated as a negative set. Therefore this operation will ignore the unique value "-". More accurately, it will ignore the string that is provided in the settings as the "nanString" which defaults to "-". This behaviour can be changed by going to the Settings (bottom-right) dialog and selecting "Data". There is a parameter called *data.quick.susbset.ignore.nanString* which is set to True by default. Change this to False to include these string (e.g. categories) in the data split.
+* Filter Icon. 
 
 
 # Receiver Boxes and Main Figure Frame
