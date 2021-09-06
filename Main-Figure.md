@@ -12,9 +12,11 @@ In order to understand the main figure, we collect the basic principle. The whit
 
 The size of an axis is determined by the underlying grid (see image above). A grid of 4 rows x 3 columns means, that the A4 page is divided into 3 rows and 3 columns, that means that you can fit 3x4=12 axes on this canvas of equal size. Alternative you can modify the column number to increase the number of axes per main figure.
 
-![A4 Page Main Figure Grid](https://github.com/hnolCol/instantclue/blob/master/img/mainFigureA4Grid.png)
+
+<img src="https://github.com/hnolCol/instantclue/blob/master/img/mainFigureA4Grid.png" height="33%" width="33%">
 
 
 The selected grid does not have to be static. You can mix numerous axes sizes with each other as shown below (switching from 3 column to 5 column setup). The benefit of using a grid setup is that the axes will be of the exact same size and axes are all perfectly aligned.
 
-![A4 Page Main Figure Grid](https://github.com/hnolCol/instantclue/blob/master/img/mainFigureExample.png)
+
+<img src="https://github.com/hnolCol/instantclue/blob/master/img/mainFigureExample.png" height="85%" width="85%">
