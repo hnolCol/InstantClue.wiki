@@ -11,7 +11,14 @@ Grouping describes multiple sets of column headers. Each set of column headers i
 | Protein1      |22.45      | 26.5      | 21.2     | 20.8     |
 | Protein2   |  29.7   | 30.0   | 29.8  |30.3   |
 
+A Grouping, lets call it **Genotype** would contain two groups: *WT* and *KO* as follows
 
+```python
+Genotype =   {
+             KO : ["KO_01","KO_02"],
+             WT : ["WT_01","WT_02"]
+             }
+```
 
 ## How to annotate columns headers to groups 
 
