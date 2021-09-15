@@ -7,10 +7,11 @@
   * [Web Application - Share your work](https://github.com/hnolCol/instantclue/wiki/Web-Application)
 
 * [FAQ - Frequently asked questions]()
+
   * [PCA - Principal component analysis](https://github.com/hnolCol/instantclue/wiki/Principal-Component-Analysis)
   * [Groupings]()
-     * [ANOVA - 1W / 2W and mixed types]()
-     * [t-test]()
+     * [Comparing Groups (ANOVA/ t-test)]()
      * [Groupings in graphs]()
+
 
 
