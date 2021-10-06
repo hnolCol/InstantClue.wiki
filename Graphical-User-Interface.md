@@ -15,7 +15,7 @@ On the left side of the GUI you will find several boxes that can be closed and o
 The Load & Save Data box contains widgets to load files (txt, tsv, csv, xlsx files). Additionally, you can save and load InstantClue sessions.
 Additionally, you can view the data in a spread sheet format (see image below). 
 
-<img src="https://github.com/hnolCol/instantclue/blob/master/img/LoadSaveDataDesc.png" height="70%" width="70%">
+<img src="https://github.com/hnolCol/instantclue/blob/master/img/LoadSaveDataDesc.png" height="75%" width="75%">
 
 
 ## Data
