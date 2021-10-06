@@ -20,6 +20,8 @@ Additionally, you can view the data in a spread sheet format (see image below).
 
 ## Data
 
+This widget displays the currently selected data frame by its column headers/names, which are separated by their data type. There are three data types in Instant Clue namely: *Numeric Floats* (decimal point) such as 1.2 or 2000.23, *Integers* such as 2 or 4000 and *Categories* containing all text/string type columns. It is essential that the parameter for reading a file is setup correctly otherwise the software will not be able to define the type of the columns correctly. As an example, your operating system is using ',' as a decimal point, but InstantClue reads the txt file assuming that a "." separates floating numbers. In then end, the columns containing numeric values such 1,3 (comma as decimal point) will end up in the *Categories*. Please go to the tutorial page [Load files](https://github.com/hnolCol/instantclue/wiki/Load-files) for a detailed introduction to how to load several types of data into Instant Clue correctly. 
+
 ## Quick Select
 
 ### General introduction/modes
@@ -39,7 +41,7 @@ Additionally to the two modes, the Quick Select can also read data in different 
 
 The image below indicates the functionality of the individual buttons
 
-<img src="https://github.com/hnolCol/instantclue/blob/master/img/QuickSelectDesc.png" height="35%" width="35%">
+<img src="https://github.com/hnolCol/instantclue/blob/master/img/QuickSelectDesc.png" height="45%" width="45%">
 
 The data are from the Tutorial Data 02 using the Gene names column and _raw value data_ as well as _annotation mode_.
 
@@ -50,7 +52,8 @@ The context menu allows for the following option (just right click on the frame 
 * Save/Load/Delete Selection: Feature selection can be saved and deleted and of course loaded from the context menu. Please note that the matching is done by simply comparing the string. Therefore, if you have multiple features with the same name, upon loading all of these features will be annotated. 
 * Selection from..: Let's assume you have a long list of Genes that you would like to annotate in your scatter plot. This function allows you to copy data from a spreadsheet software such as Excel. Go to excel and copy the list of names (Ctrl/Cmd+c) and go to the Quick Select context menu and select: _Selection from .. - Clipboard_. Instant Clue reads the data from clipboard and compares the data to the data in the Quick Select widget. Matching features will be selected. 
 * Annotate select in scatter plot: If you have created a scatter plot you will notice that the selection of the Quick Select widget is displayed by coloured points. In Scatter plots, you can additionally annotate these points by the data in the Quick Select widget (e.g. if you have drag & dropped the Gene names column onto the Quick Select widget, then these data will be used for annotation. 
-* Deslect all: Simply deselect all.
+* Deselect all: Simply deselect all.
+
 
 ### Interaction with other widgets
 
