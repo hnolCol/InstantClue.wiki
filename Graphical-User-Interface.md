@@ -82,7 +82,7 @@ The LiveGraph widget is used to display a current selection of data(see image be
 # Slice & Marks Frame
 The Slice & Marks Frame is shown in the following figure and the functionality is explained below.
  
-<img src="https://github.com/hnolCol/instantclue/blob/master/img/SliceMarksFrame.png" height="35%" width="35%">
+<img src="https://github.com/hnolCol/instantclue/blob/master/img/SliceMarksFrame.png" height="30%" width="30%">
 
 As illustrated in the figure, the top row of icons ("Slice data") are used to select or filter the currently selected data frame, while the second row of icons (Marks) contain icons which are used to modify the current graph (e.g. encoding values in a column by size, color, marks) or to label certain data points by using labels or tooltips. The drag & drop functionality indicates, if these icons accept drag & drop events from the Data Treeview. 
 
@@ -107,7 +107,7 @@ As illustrated in the figure, the top row of icons ("Slice data") are used to se
 * **Marker:**
 * **Labels:** Drag & drop one or multiple column header(s) from the Treeview onto this icon to enable labelling of certain data. Works currently only for scatter plots and hierarchical clustering. In scatter plots; after drag & drop you can select certain points in a scatter plot and label will appear which can be dynamically moved around and deleted using right-click. The appearance of the label (size, font, etc) and the arrow can be modified in the Settings Dialog selecting *Annotations* from the Combobox. The settings are shown and explained below.
 
-<img src="https://github.com/hnolCol/instantclue/blob/master/img/AnnotationSettings.png" height="40%" width="40%">
+<img src="https://github.com/hnolCol/instantclue/blob/master/img/AnnotationSettings.png" height="65%" width="65%">
 
 * *arrowColor:* hexCode color of the arrow.
 * *arrowStyle:* arrow style. Please see the [matplotlib documentation](https://matplotlib.org/stable/tutorials/text/annotations.html#id26) for more information.
