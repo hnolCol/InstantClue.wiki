@@ -1,0 +1,1 @@
+In this section we will explore the available plot types.
