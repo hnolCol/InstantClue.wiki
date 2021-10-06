@@ -80,14 +80,45 @@ The LiveGraph widget is used to display a current selection of data(see image be
 
 
 # Slice & Marks Frame
+The Slice & Marks Frame is shown in the following figure and the functionality is explained below.
+ 
+<img src="https://github.com/hnolCol/instantclue/blob/master/img/SliceMarksFrame.png" height="35%" width="35%">
 
-The so called slice & marks frame/box contains an icon collection called "Slice data" in the top row, which can be used to slice and select data. The functionality is as follows:
-* Select: Click opens a context menu that allows for selection of a size that is used for hover selection in specific plot types (such as scatter plot and hierarchical clustering). Users can choose from:
+As illustrated in the figure, the top row of icons ("Slice data") are used to select or filter the currently selected data frame, while the second row of icons (Marks) contain icons which are used to modify the current graph (e.g. encoding values in a column by size, color, marks) or to label certain data points by using labels or tooltips. The drag & drop functionality indicates, if these icons accept drag & drop events from the Data Treeview. 
+
+### Slice Data 
+
+* **Select:** Click opens a context menu that allows for selection of a size that is used for hover selection in specific plot types (such as scatter plot and hierarchical clustering). Users can choose from:
   * Point Selection (single point/data row selection)
   * Rectangle Selection (small (2%), middle (5%), huge (10%) and extra huge (15%). The per cent indicates the size of the rectangle given as a fraction of the axis (x and y axis). Therefore, the width and height are equal in terms of pixels but not in terms of data range. 
-* Split Data: Icon with a filter and 3 equally sized rectangles indicating that the dataset will be split based on categorical values in a column. To perform the data split, drag a **categorical** column on to the icon. The following will be performed: Find all unique categories in the specific column, split the data set based on those categories (unique values) and them to the Data Frame Selection. Example: Load from the example data the famous Iris.txt dataset. Drag the column "class" onto the split data icon. The column contains three unique classes of the iris flower: Iris-setosa, Iris-versicolor, and Iris-virginica. The data will be split by the unique values into three new data frames. 
-**Important note**: In InstantClue the categorical value "-" will be treated as a negative set. Therefore this operation will ignore the unique value "-". More accurately, it will ignore the string that is provided in the settings as the "nanString" which defaults to "-". This behaviour can be changed by going to the Settings (bottom-right) dialog and selecting "Data". There is a parameter called *data.quick.susbset.ignore.nanString* which is set to True by default. Change this to False to include these string (e.g. categories) in the data split.
-* Filter Icon. 
+* **Split Data:** Icon with a filter and 3 equally sized rectangles indicating that the dataset will be split based on categorical values in a certain categorical column (e.g. only column names from the *Categories* can be drag & dropped onto this icon). To perform the data split, drag a **categorical** column on to the icon. The following will be performed: Find all unique categories in the specific column, split the data set based on those categories (unique values) and them to the Data Frame Selection. Example: Load from the example data the famous Iris.txt dataset. Drag the column "class" onto the split data icon. The column contains three unique classes of the iris flower: Iris-setosa, Iris-versicolor, and Iris-virginica. The data will be split by the unique values into three new data frames. 
+
+<img src="https://github.com/hnolCol/instantclue/blob/master/img/quickSubsetDataDesc.png" height="35%" width="35%">
+
+**Important note**: In InstantClue the categorical value "-" will be treated as a negative set. Therefore this operation will ignore the unique value "-". More accurately, it will ignore the string that is provided in the settings as the "nanString" which defaults to "-". This behaviour can be changed by going to the Settings (bottom-right) dialog and selecting "Data View". There is a parameter called *data.quick.subset.ignore.nanString* which is set to True by default. Change this to False to include these string (e.g. categories) in the data split. 
+
+* **Filter:**
+
+
+### Marks
+
+* **Color:**
+* **Size:**
+* **Marker:**
+* **Labels:** Drag & drop one or multiple column header(s) from the Treeview onto this icon to enable labelling of certain data. Works currently only for scatter plots and hierarchical clustering. In scatter plots; after drag & drop you can select certain points in a scatter plot and label will appear which can be dynamically moved around and deleted using right-click. The appearance of the label (size, font, etc) and the arrow can be modified in the Settings Dialog selecting *Annotations* from the Combobox. The settings are shown and explained below.
+
+<img src="https://github.com/hnolCol/instantclue/blob/master/img/AnnotationSettings.png" height="40%" width="40%">
+
+* *arrowColor:* hexCode color of the arrow.
+* *arrowStyle:* arrow style. Please see the [matplotlib documentation](https://matplotlib.org/stable/tutorials/text/annotations.html#id26) for more information.
+* *annotationFontSize:* Gives size in pixel of the label
+* *annotationFontFamily:* Font family. In the image you can observe monospaced labels as well as labels using the font Arial. 
+* *multiLineAnnotation:* How should multiple labels be handled (e.g. if you drag & drop multiple columns on the label icon). Defaults to new line meaning that multiple annotations will be written into a new line. 
+* *annotate.in.all.plots:* Assume that you have created multiple scatter plots next to each other (such as multiple volcano plots) and you would like to label a certain feature (gene or protein) in all of those volcano plots. If this parameter is set to True the labelling will be performed in all scatter plots. 
+* *annotate.max.length:* Maximum number of characters of a label/annotation. If the string length exceeds this value, '..' will be added to the label text to indicate an incomplete labelling.
+In hierarchical clustering, the labels will be directly written next the row and appear dynamically on the available space. No arrow will be drawn and the _arrowStyle_ and _arrowColor_ parameters will have no effect. Please be redirected to the hierarchical clustering tutorial for more information.
+ 
+* **Tooltip:**. Drag & drop one or multiple column header(s) from the Treeview onto this icon to enable labelling of certain data upon mouse hovering. (e.g. hovering of a scatter point will show the underlying data in a small window). The parameters *annotationFontSize* and *annotationFontFamily* (see above) will be used to display the tooltip information. Importantly, if you have a scatter plot with thousands of data points and selection rectangle covers hundred of data points while hovering, the tooltip will show a random subset of the underlying data. 
 
 
 # Receiver Boxes and Main Figure Frame
@@ -95,6 +126,12 @@ The so called slice & marks frame/box contains an icon collection called "Slice 
 
 # Plot option Frame
 
+## Plot types
+This frame contains most importantly the available plot types. Depending on the current selection the receiver boxes, some plot types will not be available. A warning message will inform you if the currently selected columns are insufficient. Please not that right-click on some plot types opens a context menu which allows you to select certain options. However for a complete view of parameters please be directed to the Settings dialog (see below). Each individual plot type will explained in the [Plot Type Tutorial](https://github.com/hnolCol/instantclue/wiki/Plot-Types). Please note that depending on the addition of new plot types, you plot option frame might look slightly different. However we are trying to keep this tutorial up to date. 
+
+## Main Figure
+
+## Setting Dialog
 
 
 
