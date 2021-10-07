@@ -6,7 +6,7 @@ You have the following options of how to load data into InstantClue:
 * Drag & drop a file from the finder(Mac OS) or Explorer (Windows) onto the + button or into the Data Frame Treeview. (see figure below).
 * Copy data from Excel or a Text editor to the clipboard using Cmd-c (Mac OS) or Ctrl-c (Windows) and click on the Data Frame Treeview followed by Cmd-v (Mac OS) or Ctrl-v (Windows). **Important, to be able to read data from clipboard, the load.file.ecoding parameter (see below) must be set to _utf-8_**. 
 
-<img src="https://github.com/hnolCol/instantclue/blob/master/img/_loadFiles.png" height="50%" width="50%">
+<img src="https://github.com/hnolCol/instantclue/blob/master/img/_loadFiles.png" height="65%" width="65%">
 
 > *Importantly, independent of the method the parameters for reading files will be the same. To modify those, please go the Settings dialog and then selected "Load File" from the combobox (see figure below).*
 
