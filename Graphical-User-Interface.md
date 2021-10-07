@@ -131,6 +131,9 @@ This frame contains most importantly the available plot types. Depending on the 
 
 ## Main Figure
 
+The **Main Figure** is a specific dialog in Instant Clue that allows you to save figures that were created in the main window. A main figure is essentially an A4 sized canvas that allows you to create chart axes which can be filled with the current graph from the main window. In such a way one can collect charts of specific size.
+The main figure icon opens a new main figure window upon left-click. Right-click opens a context menu to show specific main figures. Please see the the [Main Figure Tutorial](https://github.com/hnolCol/instantclue/wiki/Main-Figure) for more details. 
+
 ## Setting Dialog
 
 
