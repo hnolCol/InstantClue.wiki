@@ -1,1 +1,1 @@
-Find and replace is a common procedure used in data manipulation. In Instant Clue the Find & Replace procedure can be found next to the data frame/ file name (see image below). You can also open it by using the shortcut Cmd-h or Ctrl-h. 
+Find and replace is a common procedure used in data manipulation. In Instant Clue the Find & Replace procedure can be found next to the data frame/ file name (see image below). You can also open it by using the shortcut Cmd-f or Ctrl-f. 
