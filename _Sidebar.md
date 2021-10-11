@@ -5,7 +5,7 @@
       * [LiveGraph - new!](https://github.com/hnolCol/instantclue/wiki/Graphical-User-Interface#live-graph)
   * [Load files](https://github.com/hnolCol/instantclue/wiki/Load-files)
   * [Groupings - Statistical Testing](https://github.com/hnolCol/instantclue/wiki/Groupings)
-  * [Visualisation - GraphTypes](https://github.com/hnolCol/instantclue/wiki/Plot-Types)
+  * [Visualisation - Plot Types](https://github.com/hnolCol/instantclue/wiki/Plot-Types)
   * [Main Figure](https://github.com/hnolCol/instantclue/wiki/Main-Figure)
   * [Web Application - Share your work](https://github.com/hnolCol/instantclue/wiki/Web-Application)
 
