@@ -12,9 +12,12 @@
 * [FAQ - Frequently asked questions]()
 
   * [PCA - Principal component analysis](https://github.com/hnolCol/instantclue/wiki/Principal-Component-Analysis)
-  * [Groupings]()
+  * [How to compare different groups?]()
      * [Comparing Groups (ANOVA/ t-test)]()
      * [Groupings in graphs]()
-  * [Change charts appearance (label size, font, ticks)]()
+  * [How to change change charts appearance (label size, font, ticks)]()
+  * [How to plot a volcano plot?]()
+  * [How can I subset Gene Ontology terms and visualise enrichments?]() 
+  * [How can I save a session?]()
 
 
