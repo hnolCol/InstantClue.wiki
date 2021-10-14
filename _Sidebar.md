@@ -1,4 +1,4 @@
-* [Home](https://github.com/hnolCol/instantclue/wiki/Welcome)
+* [Home](https://github.com/hnolCol/instantclue/wiki)
   * [Installation](https://github.com/hnolCol/instantclue/wiki/Installation)
   * [Graphical User Interface](https://github.com/hnolCol/instantclue/wiki/Graphical-User-Interface)
       * [QuickSelect - new!](https://github.com/hnolCol/instantclue/wiki/Graphical-User-Interface#quick-select)
