@@ -1,14 +1,14 @@
-In this section we will explore the available plot types in Instant Clue. For each, you will find a **Requirements** section which indicates the required number of columns but also the limiting number of columns. 
+In this section we will explore the available plot types in Instant Clue. For each, you will find a **Requirements** section which indicates the required number of columns but also the limiting number of columns. Additionally, you will find an explanation of the individual settings that are specific for the plot type. Settings that affect all plot types are discussed in this [tutorial](https://github.com/hnolCol/instantclue/wiki/Chart-Appearance-Settings-(Font-size,-ticks,-grids..)) We will use the included Tutorial Data to use the functionality of each plot type ([Example Data](https://github.com/hnolCol/instantclue/wiki/Example-Data)). 
 
-1. [Barplot]()
-2. [Boxplot]()
+1. [Barplot](https://github.com/hnolCol/instantclue/wiki/Plot-Types#barplot)
+2. [Boxplot](https://github.com/hnolCol/instantclue/wiki/Plot-Types#boxplot)
 3. [Violin]()
-4. [Scatter plot]()
+4. [Scatter plot](https://github.com/hnolCol/instantclue/wiki/Plot-Types#scatterplot)
 5. [Hierarchical clustering]()
 6. [Correlation matrix]()
 7. [Cluster plot]()
-8. [Countplot]()
-9. [Wordcloud]
+8. [Countplot](https://github.com/hnolCol/instantclue/wiki/Plot-Types#countplot)
+9. [Wordcloud](https://github.com/hnolCol/instantclue/wiki/Plot-Types#wordcloud)
 
 
 ## Barplot
@@ -25,13 +25,13 @@ In this section we will explore the available plot types in Instant Clue. For ea
 
 
 ## Scatterplot 
-> **Requirements**: Boxplots require at least **1** Numeric Float column and can handle up to **1** Categorical columns.
+> **Requirements**: Scatterplots require at least **1** Numeric Float column and can handle up to **1** Categorical columns.
 
 
 
 ## Countplot
  
-> **Requirements**: Boxplots require at least **1** Categorical column. Numeric Float columns are ignored.
+> **Requirements**: Countplots require at least **1** Categorical column. Numeric Float columns are ignored.
 
 
 #### Example (Tutorial Data 02)
