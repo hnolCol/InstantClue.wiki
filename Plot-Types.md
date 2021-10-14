@@ -7,6 +7,7 @@ In this section we will explore the available plot types in Instant Clue. For ea
 5. [Hierarchical clustering]()
 6. [Correlation matrix]()
 7. [Cluster plot]()
+8. [Countplot]()
 
 
 ## Barplot
@@ -26,3 +27,14 @@ In this section we will explore the available plot types in Instant Clue. For ea
 > **Requirements**: Boxplots require at least **1** Numeric Float column and can handle up to **1** Categorical columns.
 
 
+
+## Countplot
+ 
+> **Requirements**: Boxplots require at least **1** Categorical column. Numeric Float columns are ignored.
+
+The countplot can only be used with categorical columns (anythin that is not an integer or float). In case of a single categorical column, the countplot displays the occurance of each unique value. The countplot is particular useful, when using multiple categorical colums, each combination of unique values in all columns is considered and displayed. The combinations are indicated by connecting categorical values below the barplot (see example below). Of note, the QuickSelect (see below) works with the countplot in such way, that hovering over the connection lines, will show the underlying rows in the QuickSelect widget.
+An example is shown below using the TutorialData02.txt finding the overlap of mitochondrial proteins and proteins that were found to be significantly regulated. To find the mitochondrial proteins, drag & drop the column header "GOCC name" to the filter icon, and type "mitochondrion" into the search field. Select the GO term and click the check button. A new columns is created assigning rows containing the category "mitochondrion" by a "+" sign. Drag & Drop the columns "t-test SignificantS277A_CTRL" and "mitochondrion:GOCC name" to the reviever box (Catgerories) and the countplot shown below appears.
+
+An example plot is shown below:
+
+<img src="https://github.com/hnolCol/instantclue/blob/master/img/countplot.png" width = "60%">
