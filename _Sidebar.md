@@ -9,7 +9,7 @@
   * [Main Figure](https://github.com/hnolCol/instantclue/wiki/Main-Figure)
   * [Web Application - Share your work](https://github.com/hnolCol/instantclue/wiki/Web-Application)
 
-* [FAQ - Frequently asked questions]()
+* [FAQ - Frequently asked questions](https://github.com/hnolCol/instantclue/wiki/Frequently-Asked-Questions)
 
 
 
