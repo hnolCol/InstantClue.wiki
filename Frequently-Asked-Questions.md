@@ -5,9 +5,10 @@ In this section we collected frequently asked questions which can be of very dif
   * [What is a grouping and how can I use them to compare two groups (such as WT and KO)]()
   * [How to change change charts appearance (label size, font, ticks)]()
   * [How to plot a volcano plot?]()
+  * [How to filter for categorical values such as Gene Ontologies?]()
   * [How can I subset Gene Ontology terms and visualise enrichments?]() 
   
-# How can I save a session?
+# How can I save/load a session?
 
 
 
@@ -53,12 +54,14 @@ Some ANOVA designs (repeated measures) require another Grouping: _Subject_ or _R
 
 > **Requirements**: You need to have a file loaded which contains columns of Numeric Floats. You can go the the main window menu and load the example _Tutorial02.txt_. Please read the [Load Files](https://github.com/hnolCol/instantclue/wiki/Load-files) tutorial page if you have problems in loading your file into Instant Clue. 
 
-
-
 ## How to visualise groupings in a plot. 
 
-## 
+At the moment, groupings can be visualised in hierarchical clusterings, scatter-matrix, and correlation-matrix. 
+However we will make other plot types available as fast as possible.  
 
+## Comparing groups using a t-test.
+
+All tests are available from the context menu (Numeric Floats) within the sub-menu *Groupings* (see image below). 
 
 # How to plot a volcano plot? 
 
@@ -72,8 +75,16 @@ Next let's explore how to plot a volcano plot in Instant Clue.
 ### I have already calculated the pairwise comparison between groups (for example: WT vs WT)
 
 
+# How to change change charts appearance (label size, font, ticks)?
+
+Instant Clue allows to change almost all settings for the appearance of the charts. The software uses the plotting library matplotlib. Therefore the Settings tab is called [matplotlib](https://matplotlib.org). Changing any of the parameters will affect all charts. 
+Below is a figure that shows how to get to the Settings. Tip: Hover over the parameter name to get more information (tooltip). 
+
+<img src="https://github.com/hnolCol/instantclue/blob/master/src/main/python/icons/matplotlibSettings.png" height="35%" width="35%">
+
+# How to filter for categorical values such as Gene Ontologies?
 
 
-
+# How can I subset Gene Ontology terms and visualise enrichments?
 
   
