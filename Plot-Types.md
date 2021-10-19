@@ -3,18 +3,18 @@ In this section we will explore the available plot types in Instant Clue. For ea
 Here, we will use the included Tutorial Data to use the functionality of each plot type ([example Data?](https://github.com/hnolCol/instantclue/wiki/Example-Data)). 
 
 1. [Lineplot](https://github.com/hnolCol/instantclue/wiki/Plot-Types#lineplot)
-1. [Pointplot]()
-5. [Scatter plot](https://github.com/hnolCol/instantclue/wiki/Plot-Types#scatterplot)
+2. [Pointplot]()
+3. [Scatter plot](https://github.com/hnolCol/instantclue/wiki/Plot-Types#scatterplot)
 4. [XY-plot]()
 5. [Scatter matrix]()
-1. [Barplot](https://github.com/hnolCol/instantclue/wiki/Plot-Types#barplot)
-2. [Boxplot](https://github.com/hnolCol/instantclue/wiki/Plot-Types#boxplot)
-3. [Violinplot](https://github.com/hnolCol/instantclue/wiki/Plot-Types#violinplot)
-6. [Hierarchical clustering](https://github.com/hnolCol/instantclue/wiki/Heatmap---Hierarchical-Clustering) (separate page)
-7. [Correlation matrix]()
-8. [Cluster plot]()
-9. [Countplot](https://github.com/hnolCol/instantclue/wiki/Plot-Types#countplot)
-10. [Wordcloud](https://github.com/hnolCol/instantclue/wiki/Plot-Types#wordcloud)
+6. [Barplot](https://github.com/hnolCol/instantclue/wiki/Plot-Types#barplot)
+7. [Boxplot](https://github.com/hnolCol/instantclue/wiki/Plot-Types#boxplot)
+8. [Violinplot](https://github.com/hnolCol/instantclue/wiki/Plot-Types#violinplot)
+9. [Hierarchical clustering](https://github.com/hnolCol/instantclue/wiki/Heatmap---Hierarchical-Clustering) (separate page)
+10. [Correlation matrix]()
+11. [Cluster plot]()
+12. [Countplot](https://github.com/hnolCol/instantclue/wiki/Plot-Types#countplot)
+13. [Wordcloud](https://github.com/hnolCol/instantclue/wiki/Plot-Types#wordcloud)
 
 
 ## Lineplot
