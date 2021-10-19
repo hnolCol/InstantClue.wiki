@@ -1,15 +1,36 @@
-In this section we will explore the available plot types in Instant Clue. For each, you will find a **Requirements** section which indicates the required number of columns but also the limiting number of columns. Additionally, you will find an explanation of the individual settings that are specific for the plot type. Settings that affect all plot types are discussed in this [tutorial](https://github.com/hnolCol/instantclue/wiki/Chart-Appearance-Settings-(Font-size,-ticks,-grids..)) We will use the included Tutorial Data to use the functionality of each plot type ([Example Data](https://github.com/hnolCol/instantclue/wiki/Example-Data)). 
+In this section we will explore the available plot types in Instant Clue. For each, you will find a **Requirements** section which indicates the required number of columns but also the limiting number of columns. Additionally, you will find an explanation of the individual settings that are specific for the plot type. Settings that affect all plot types such as the font size of the axis or tick labels, the background of an axis etc are discussed in this [tutorial](https://github.com/hnolCol/instantclue/wiki/Chart-Appearance-Settings-(Font-size,-ticks,-grids..)).
 
+Here, we will use the included Tutorial Data to use the functionality of each plot type ([example Data?](https://github.com/hnolCol/instantclue/wiki/Example-Data)). 
+
+1. [Lineplot](https://github.com/hnolCol/instantclue/wiki/Plot-Types#lineplot)
+1. [Pointplot]()
+5. [Scatter plot](https://github.com/hnolCol/instantclue/wiki/Plot-Types#scatterplot)
+4. [XY-plot]()
+5. [Scatter matrix]()
 1. [Barplot](https://github.com/hnolCol/instantclue/wiki/Plot-Types#barplot)
 2. [Boxplot](https://github.com/hnolCol/instantclue/wiki/Plot-Types#boxplot)
-3. [Violin]()
-4. [Scatter plot](https://github.com/hnolCol/instantclue/wiki/Plot-Types#scatterplot)
-5. [Hierarchical clustering](https://github.com/hnolCol/instantclue/wiki/Heatmap---Hierarchical-Clustering) (separate page)
-6. [Correlation matrix]()
-7. [Cluster plot]()
-8. [Countplot](https://github.com/hnolCol/instantclue/wiki/Plot-Types#countplot)
-9. [Wordcloud](https://github.com/hnolCol/instantclue/wiki/Plot-Types#wordcloud)
+3. [Violinplot](https://github.com/hnolCol/instantclue/wiki/Plot-Types#violinplot)
+6. [Hierarchical clustering](https://github.com/hnolCol/instantclue/wiki/Heatmap---Hierarchical-Clustering) (separate page)
+7. [Correlation matrix]()
+8. [Cluster plot]()
+9. [Countplot](https://github.com/hnolCol/instantclue/wiki/Plot-Types#countplot)
+10. [Wordcloud](https://github.com/hnolCol/instantclue/wiki/Plot-Types#wordcloud)
 
+
+## Lineplot
+> **Requirements**: Lineplots require at least **2** Numeric Float column and can handle up to **2** Categorical columns.
+
+## Pointplot 
+> **Requirements**: Pointplots require at least **1** Numeric Float column and can handle up to **1** Categorical columns.
+
+## Scatterplot 
+> **Requirements**: Scatterplots require at least **1** Numeric Float column and can handle up to **2** Categorical columns.
+
+## XY-plot
+> **Requirements**: XY-plots require at least **1** Numeric Float column and can handle up to **1** Categorical column.
+
+## Scatter-matrix
+> **Requirements**: A scatter-matrix requires at least **1** Numeric Float column and can handle up to **1** categorical column.
 
 ## Barplot
 
@@ -21,13 +42,16 @@ In this section we will explore the available plot types in Instant Clue. For ea
 
 
 ## Boxplot 
-> **Requirements**: Boxplots require at least **1** Numeric Float column and can handle up to **3** Categorical columns.
+> **Requirements**: Boxplots require at least **1** Numeric Float column and can handle up to **3** categorical columns.
+
+## Violinplot
+> **Requirements**: Boxplots require at least **1** Numeric Float column and can handle up to **3** categorical columns.
 
 
-## Scatterplot 
-> **Requirements**: Scatterplots require at least **1** Numeric Float column and can handle up to **1** Categorical columns.
+## Heatmaps/ Hierarchical clustering
 
-
+> **Requirements**: Heatmaps require at least **1** Numeric Float column and can handle no categorical columns.
+Due to the complexity of the settings and the options, we have moved the introduction to the heat map to a separate [page](https://github.com/hnolCol/instantclue/wiki/Heatmap---Hierarchical-Clustering). 
 
 ## Countplot
  
@@ -37,7 +61,7 @@ In this section we will explore the available plot types in Instant Clue. For ea
 #### Example (Tutorial Data 02)
 
 The countplot can only be used with categorical columns (anythin that is not an integer or float). In case of a single categorical column, the countplot displays the occurance of each unique value. The countplot is particular useful, when using multiple categorical colums, each combination of unique values in all columns is considered and displayed. The combinations are indicated by connecting categorical values below the barplot (see example below). Of note, the QuickSelect (see below) works with the countplot in such way, that hovering over the connection lines, will show the underlying rows in the QuickSelect widget.
-An example is shown below using the TutorialData02.txt finding the overlap of mitochondrial proteins and proteins that were found to be significantly regulated. To find the mitochondrial proteins, drag & drop the column header "GOCC name" to the filter icon, and type "mitochondrion" into the search field. Select the GO term and click the check button. A new columns is created assigning rows containing the category "mitochondrion" by a "+" sign. Drag & Drop the columns "t-test SignificantS277A_CTRL" and "mitochondrion:GOCC name" to the reviever box (Catgerories) and the countplot shown below appears.
+An example is shown below using the Tutorial_Data_02.txt finding the overlap of mitochondrial proteins and proteins that were found to be significantly regulated. To find the mitochondrial proteins, drag & drop the column header "GOCC name" to the filter icon, and type "mitochondrion" into the search field. Select the GO term and click the check button. A new columns is created assigning rows containing the category "mitochondrion" by a "+" sign. Drag & Drop the columns "t-test SignificantS277A_CTRL" and "mitochondrion:GOCC name" to the reviever box (Catgerories) and the countplot shown below appears.
 
 An example plot is shown below:
 
