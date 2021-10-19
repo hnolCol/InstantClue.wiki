@@ -4,7 +4,7 @@ In this section we will explore the available plot types in Instant Clue. For ea
 2. [Boxplot](https://github.com/hnolCol/instantclue/wiki/Plot-Types#boxplot)
 3. [Violin]()
 4. [Scatter plot](https://github.com/hnolCol/instantclue/wiki/Plot-Types#scatterplot)
-5. [Hierarchical clustering]()
+5. [Hierarchical clustering](https://github.com/hnolCol/instantclue/wiki/Heatmap---Hierarchical-Clustering) (separate page)
 6. [Correlation matrix]()
 7. [Cluster plot]()
 8. [Countplot](https://github.com/hnolCol/instantclue/wiki/Plot-Types#countplot)
