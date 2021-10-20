@@ -121,7 +121,20 @@ In hierarchical clustering, the labels will be directly written next the row and
 * **Tooltip:**. Drag & drop one or multiple column header(s) from the Treeview onto this icon to enable labelling of certain data upon mouse hovering. (e.g. hovering of a scatter point will show the underlying data in a small window). The parameters *annotationFontSize* and *annotationFontFamily* (see above) will be used to display the tooltip information. Importantly, if you have a scatter plot with thousands of data points and selection rectangle covers hundred of data points while hovering, the tooltip will show a random subset of the underlying data. 
 
 
-# Receiver Boxes and Main Figure Frame
+# Receiver Boxes and Figure Frame
+
+## Receiver Boxes
+
+The receiver boxes are used to select the columns of your data that should be used for plotting. There are two different types of *receiver boxes*, namely; **Numeric** and **Categories**. This seems confusing, since there are three available data types in Instant Clue: Numeric Floats, Integers, and Categories. Categories are used to split the data by their categorical levels/values. As an example, using the Iris.txt example dataset and performing the following steps:
+1. Drag & Drop the numeric float column *sepal_length* into the **Numeric** receiver box. A boxplot will be shown. 
+2. Drag & Drop the categorical column *class* into the **Categories** receiver box. A boxplot displaying the distribution of *sepal_length* divided into the three unique *class* levels: Iris-setosa, Iris-versicolor and Iris-virginica will be displayed. 
+
+Let's explore why it there is not **Integer** receiver box. As discussed above, numeric float columns can also be drag & dropped into the **Numeric** receiver box, while Categorical columns can exclusively be drag & dropped into the **Categories** receiver box. For Integers however there is no such strict separation.  
+
+
+## Figure Frame
+
+This will be also called main window figure in some parts of the tutorial. 
 
 
 # Plot option Frame
