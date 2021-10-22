@@ -10,6 +10,7 @@
   * [Web Application - Share your work](https://github.com/hnolCol/instantclue/wiki/Web-Application)
 
 * [FAQ - Frequently asked questions](https://github.com/hnolCol/instantclue/wiki/Frequently-Asked-Questions)
+* [Proteomic Toolkit FAQ](https://github.com/hnolCol/instantclue/wiki/Frequently-Asked-Questions)
 
 
 
