@@ -4,8 +4,9 @@
       * [QuickSelect - new!](https://github.com/hnolCol/instantclue/wiki/Graphical-User-Interface#quick-select)
       * [LiveGraph - new!](https://github.com/hnolCol/instantclue/wiki/Graphical-User-Interface#live-graph)
   * [Load files](https://github.com/hnolCol/instantclue/wiki/Load-files)
-  * [Groupings - Statistical Testing](https://github.com/hnolCol/instantclue/wiki/Groupings)
   * [Visualisation - Plot Types](https://github.com/hnolCol/instantclue/wiki/Plot-Types)
+  * [Context Menu](https://github.com/hnolCol/instantclue/wiki/Context-Menu)
+  * [Groupings - Statistical Testing](https://github.com/hnolCol/instantclue/wiki/Groupings)
   * [Main Figure](https://github.com/hnolCol/instantclue/wiki/Main-Figure)
   * [Web Application - Share your work](https://github.com/hnolCol/instantclue/wiki/Web-Application)
 
