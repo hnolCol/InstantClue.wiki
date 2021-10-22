@@ -18,9 +18,34 @@ Additionally, you can view the data in a spread sheet format (see image below).
 <img src="https://github.com/hnolCol/instantclue/blob/master/img/LoadSaveDataDesc.png" height="75%" width="75%">
 
 
-## Data
-
+## Data Treeview
+### Introduction
 This widget displays the currently selected data frame by its column headers/names, which are separated by their data type. There are three data types in Instant Clue namely: *Numeric Floats* (decimal point) such as 1.2 or 2000.23, *Integers* such as 2 or 4000 and *Categories* containing all text/string type columns. It is essential that the parameter for reading a file is setup correctly otherwise the software will not be able to define the type of the columns correctly. As an example, your operating system is using ',' as a decimal point, but InstantClue reads the txt file assuming that a "." separates floating numbers. In then end, the columns containing numeric values such 1,3 (comma as decimal point) will end up in the *Categories*. Please go to the tutorial page [Load files](https://github.com/hnolCol/instantclue/wiki/Load-files) for a detailed introduction to how to load several types of data into Instant Clue correctly. 
+### Context Menu 
+Numerous transformations and calculations (including dimensional reduction) can be performed from the context menu which is shown upon right-click on any column header name. Notably, the content of the menu depends on the data types showing only suitable functions to you. 
+The context menu is relatively complex and therefore, we have created a [separate tutorial page](https://github.com/hnolCol/instantclue/wiki/Context-Menu). 
+
+### Topbar
+
+#### Data Frame Menu
+
+The menu allows you to
+* Define, delete and activate [groupings](https://github.com/hnolCol/instantclue/wiki/Groupings)
+* Rename data frames (especially useful when using pasting to load data into Instant Clue)
+* Correlate features of multiple data frames (for example proteins vs transcripts vs metabolites)
+* Proteomics toolkit
+  * Create sample lists
+  * Start Protein/Peptide view
+
+#### Find & Replace
+
+The Find & Replace Dialog allows to perform find & replace procedure within the column headers but also within the data. 
+Usefully, you can define multiple strings to perform several replacements in a row. Be aware that replacements are performed sequentially. To enable the sequential replacement the following has to be fulfilled:
+* The _search strings_ must be separated by a comma and the individual search strings must be in quotes. For example: "dog","Dogg".
+* If you entered multiple search strings, the number of _replace strings_ must match exactly (e.g. for the example above, we must specify two replace strings such as "cat","kitty". Then "dog" will be replaced by "cat" and "Dogg" will be replaced by "kitty". Alternatively, you can also specify a single *replace string* such as "catty" (no "" actually required here). Leading to the replacement of "dog" and "Dogg" by "catty". This also works for numeric data. 
+
+An important setting is the *Entire match* bool. If enabled, the replacement will only be performed if the entire string matches. Assuming you defined the search string "dog" and the *replace string" as "cat". In you data column you have something like ["dog","doggy","kitty-dog"]. With **enabled** *entire matching* the expected result is ["cat","doggy","kitty-dog"] if **disabled** the expected result would be ["cat","catgy","kitty-cat"]. 
+
 
 ## Quick Select
 
