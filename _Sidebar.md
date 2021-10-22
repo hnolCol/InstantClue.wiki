@@ -1,5 +1,5 @@
 * [Home](https://github.com/hnolCol/instantclue/wiki)
-  * [Download & Installation](https://github.com/hnolCol/instantclue/wiki/Installation)
+  * [Download & Installation](https://github.com/hnolCol/instantclue/wiki/Download-&-Installation)
   * [Graphical User Interface](https://github.com/hnolCol/instantclue/wiki/Graphical-User-Interface)
       * [QuickSelect - new!](https://github.com/hnolCol/instantclue/wiki/Graphical-User-Interface#quick-select)
       * [LiveGraph - new!](https://github.com/hnolCol/instantclue/wiki/Graphical-User-Interface#live-graph)
