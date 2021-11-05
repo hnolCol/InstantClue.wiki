@@ -23,6 +23,8 @@ You have the following options of how to load data into InstantClue:
 
 <img src="https://github.com/hnolCol/instantclue/blob/master/img/_loadFilesSettings.png" height="50%" width="50%">
 
+***
+
 ### When things go wrong. 
 
 It is very frustrating if the first simple step of your amazing analysis is not working as expected. To assist you in loading your files, we list below certain settings parameter with table examples that could help you. If you have further problems please post a [GitHub issue](https://github.com/hnolCol/instantclue/issues) and we will try to help you as fast as possible. 
