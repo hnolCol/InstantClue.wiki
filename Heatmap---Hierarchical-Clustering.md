@@ -11,7 +11,7 @@ For all metrics and methods expect the _nanEucledian_, Instant Clue filters out 
 
 #### Heatmap  
 
-In a heatmap the ordering in the data remain unchanged (in contrast to a hierarchical clustering). However rows are filtered by the parameter *min.required.valid.values* (defaults to 3) prior to visualisation. Please note that if the number of columns used is below 3 no filtering is applied. 
+In a heatmap the ordering in the data remain unchanged (in contrast to a hierarchical clustering). However rows are filtered by the parameter *min.required.valid.values* (defaults to 3) prior to visualisation (more informations in the **Setting Details** below). Please note that if the number of columns used is below 3 no filtering is applied. 
 
 ***
 
@@ -45,4 +45,4 @@ If you defined some Groupings and you plot a heat map a dialog window is prompte
 ### Dealing with missing values (NaN) 
 
 
-### Parameters
+### Setting Details
