@@ -44,7 +44,7 @@ hence it is especially useful to plot profiles in long format. As an example for
 | 12.0 | 0.75  | 1.7  | 1.4  |
 
 Below, find a MainFigure made in InstantClue of the XY Plot with different settings using the small example dataset.
-<img src="https://github.com/hnolCol/instantclue/blob/master/img/XY_plot.png" height="60%" width="60%">
+<img src="https://github.com/hnolCol/instantclue/blob/master/img/XY_plot.png" height="80%" width="80%">
 
 The plot series in the first row (a-c) is plotted using the settings **xy.plot.against.index** = False and **xy.plot.single.x** = True and **xy.plot.separate.column.pairs** = True. This means that the first column is used for the x-axis for all other added columns.
 The second row (d-g) uses **xy.plot.against.index** = True, which means that each value is plotted against the row number (0-3). Of note, if you sort the table in a different way the plot will change since the data are not sorted prior plotting. 
@@ -54,7 +54,7 @@ For subplot **i** the parameter **xy.plot.single.x** was set to False. We hope t
 
 We will now explore the stem mode. For the next plot we have set **xy.plot.separate.column.pairs** = True, **xy.plot.stem.mode** = True and **xy.plot.against.index** = True resulting in 4 subplots displaying the example data in a stem plot.
 
-<img src="https://github.com/hnolCol/instantclue/blob/master/img/XY_plot2.png" height="60%" width="60%">
+<img src="https://github.com/hnolCol/instantclue/blob/master/img/XY_plot2.png" height="80%" width="80%">
 
 ### Setting Details
 
@@ -88,6 +88,7 @@ The XY-plot can be used for multiple visualisation techniques as shown above. Ea
 
 ## Boxplot 
 > **Requirements**: Boxplots require at least **1** Numeric Float column and can handle up to **3** categorical columns.
+
 
 ## Violinplot
 > **Requirements**: Boxplots require at least **1** Numeric Float column and can handle up to **3** categorical columns.
