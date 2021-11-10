@@ -26,8 +26,53 @@ Here, we will use the included Tutorial Data to use the functionality of each pl
 ## Scatterplot 
 > **Requirements**: Scatterplots require at least **1** Numeric Float column and can handle up to **2** Categorical columns.
 
+
 ## XY-plot
 > **Requirements**: XY-plots require at least **1** Numeric Float column and can handle up to **1** Categorical column.
+
+The XY-plot visualises values of two columns similar to a scatter plot. However, the XY-plot is designed to 
+* plot lines between data points
+* use a single column as the x-axis value
+
+hence it is especially useful to plot profiles in long format. As an example for an input dataset we will use the following table to demonstrate the versatile settings of the XY plot. We recommend to go first to the **Setting Detail** section since we use example plots with specific settings. 
+
+| Column_01  | Column_02 | Column_03 | Column_04 |
+| ------------- | ------------- |------------- |------------- |
+| 2.0  | 0.4  | 1.0 | 0.65  |
+| 4.0  | 0.84  | 1.1 | 1.3  |
+| 8.0  | 1.0  | 1.3  | 1.28  |
+| 12.0 | 0.75  | 1.7  | 1.4  |
+
+Below, find a MainFigure made in InstantClue of the XY Plot with different settings using the small example dataset.
+<img src="https://github.com/hnolCol/instantclue/blob/master/img/XY_plot.png" height="60%" width="60%">
+
+The plot series in the first row (a-c) is plotted using the settings **xy.plot.against.index** = False and **xy.plot.single.x** = True and **xy.plot.separate.column.pairs** = True. This means that the first column is used for the x-axis for all other added columns.
+The second row (d-g) uses **xy.plot.against.index** = True, which means that each value is plotted against the row number (0-3). Of note, if you sort the table in a different way the plot will change since the data are not sorted prior plotting. 
+The plot in subplot **h** uses **xy.plot.separate.column.pairs** = False and **xy.plot.single.x** = True, which combines individual lines for the columns 2-4 (y-axis) against column_01 (x-axis). 
+For subplot **i** the parameter **xy.plot.single.x** was set to False. We hope that these examples show of the XY-plot can be used in different ways. 
+> It should be noted that the axis limits are set individually for the data series that it is showing and not aligned throughout subplots. To set equal axis limits use the context menu of the main figure .. Axis limits ... _Set equal axis limits in subplots_ or _Set equal y-axis limits in subplots_.
+
+We will now explore the stem mode. For the next plot we have set **xy.plot.separate.column.pairs** = True, **xy.plot.stem.mode** = True and **xy.plot.against.index** = True resulting in 4 subplots displaying the example data in a stem plot.
+
+<img src="https://github.com/hnolCol/instantclue/blob/master/img/XY_plot2.png" height="60%" width="60%">
+
+### Setting Details
+
+The XY-plot can be used for multiple visualisation techniques as shown above. Each parameter is shown below:
+
+* **xy.plot.separate.column.pairs** [bool:: True,False]:  If enabled, each pair (x/index and y columns) will be plotted in a separate axis.
+* **xy.plot.against.index** [bool:: True,False]: If enabled, all columns in the receiver box will be plotted on the y-axis. The x-axis is just the row number for each column. 
+* **xy.plot.single.x** [bool:: True,False]: If enabled, the XY-plot will use the first column in receiver box as a x-value for all other columns which will be then plotted on the y-axis. Please see the example above for more information. This setting is ignored if **xy.plot.against.index** is set tot True.
+* **xy.plot.show.marker** [bool:: True,False]: If enabled, for each data point a marker will be rendered. 
+* **xy.plot.stem.mode** [bool:: True,False]: If enabled, the data will be displayed in a stem mode. This means that for each datapoint, a line will be drawn from the **xy.plot.bottom.stem** value to the data value at the given x-value.
+* **xy.plot.bottom.stem** [float] The bottom of the stem line. Defaults to 0.
+* **xy.plot.marker** [str] The marker style. Only applicable if **xy.plot.show.marker** is True.
+* **xy.plot.marker.edge.width**
+* **xy.plot.line.style** [str] The linestyle (solid, dashed..) of the line.
+* **xy.plot.linewidth** [float] Linewidth of the line in pixel. 
+* **xy.plot.alpha** [float] The transparency of the marker and line.
+
+
 
 ## Scatter-matrix
 > **Requirements**: A scatter-matrix requires at least **1** Numeric Float column and can handle up to **1** categorical column.
