@@ -2,6 +2,6 @@ Let's explore in this section how we can alter numerous settings that effect the
 
 The software uses the plotting library matplotlib. Therefore the Settings tab is called [matplotlib](https://matplotlib.org). Below is a image that illustrates how to open the matplotlib settings. Tip: Hover over the parameter name to get more information (tooltip). 
 
-<img src="https://github.com/hnolCol/instantclue/blob/master/src/main/python/icons/matplotlibSettings.png" height="35%" width="35%">
+<img src="https://github.com/hnolCol/instantclue/blob/master/img/matplotlibSettings.png" height="50%" width="50%">
 
 
