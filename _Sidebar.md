@@ -6,6 +6,7 @@
   * [Load files](https://github.com/hnolCol/instantclue/wiki/Load-files)
   * [Visualisation - Plot Types](https://github.com/hnolCol/instantclue/wiki/Plot-Types)
   * [Context Menu](https://github.com/hnolCol/instantclue/wiki/Context-Menu)
+  * [Filtering](https://github.com/hnolCol/instantclue/wiki/Filtering)
   * [Groupings - Statistical Testing](https://github.com/hnolCol/instantclue/wiki/Groupings)
   * [Main Figure](https://github.com/hnolCol/instantclue/wiki/Main-Figure)
   * [Web Application - Share your work](https://github.com/hnolCol/instantclue/wiki/Web-Application)
