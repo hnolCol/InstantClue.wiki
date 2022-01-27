@@ -18,8 +18,6 @@ The plot types that can currently be shared are
 
 If one of these plot types was used, opening the graph/chart context menu will allow you to select *Share Graph*, which opens a dialog window (shown below). 
 
-<img src="https://github.com/hnolCol/instantclue/blob/master/img/WebAppWorkflow.png" height="50%" width="50%">
-
 
 ### Share Settings
 
