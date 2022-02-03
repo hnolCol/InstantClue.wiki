@@ -1,6 +1,6 @@
 # Data Filtering
 
-In this section, we will discuss the filtering options. In general, we distinguish between filtering procedure of numeric data (Numeric Floats) and categorical data (Categories). 
+In this section, we will discuss the filtering options. In general, we distinguish between filtering procedure of numeric data [Numeric Floats Filtering](https://github.com/hnolCol/instantclue/wiki/Filtering#numeric-filtering) and categorical data [Categorical Filtering](https://github.com/hnolCol/instantclue/wiki/Filtering/_edit#categorical-filtering). 
 
 ## Numeric Filtering
 
