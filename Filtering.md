@@ -15,7 +15,7 @@ Image you would like to filter multiple columns based on the same criteria such 
 * **Filter metric:**  Metric that should be used to combine the columns. Disabled and ignored if *Filter mode* is 'On individual columns'.
 * **Operator:** How to combine the results for the column specific filtering using the _and_ (all=True) or _or_(any=True) operator.
 * **Filter type:** Type of filter: 'Greater than', 'Smaller than', 'In between', 'Not Between', 'n largest', 'n_smallest'.
-
+<img src="https://github.com/hnolCol/instantclue/blob/0.11.1/img/numericSubsetFilter.png" height="50%" width="50%">
 
 The result of the filtering can also be selected by you. There are three options for this type of filtering.
 * **Annotate Matches:** Matching rows are annotate using a '+' sign
