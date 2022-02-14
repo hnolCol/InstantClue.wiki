@@ -1,4 +1,4 @@
-In this section, we will explore how to setup the parameters for loading a file in a way that it matches your data file. This is essential because Instant Clue will otherwise not be able to identify the data type of data in the columns correctly. 
+In this section, we will explore how to setup the parameters for loading a txt-file in a way that it matches your data file. This is essential because Instant Clue will otherwise not be able to identify the data type of data in the columns correctly. 
 
 You have the following options of how to load data into InstantClue:
 
