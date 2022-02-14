@@ -1,0 +1,1 @@
+In this section, we will explore how to load excel files and the options that are available. Most importantly, once exported from Instant Clue it can be used to import the grouping information.
