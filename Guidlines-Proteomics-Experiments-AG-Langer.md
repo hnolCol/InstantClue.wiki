@@ -104,21 +104,30 @@ The PCA analysis allows you to a) determine if your grouped samples cluster toge
 
 
 
-
-
 ### Step 5. Heatmap 
 
-The heatmap is a great tool to visualize multiple conditions. In almost all cases, the rows are normalized to a mean of zero and unit variance ([Z-Score](https://en.wikipedia.org/wiki/Standard_score)). This means that the mean of each row is equal to zero and that a Z-Score of 1 indicates that it is 1 x variance away from the mean. While this normalization is very powerful (otherwise the heatmap would actually likely not show the change in the samples but rather the abundance of proteins), it is important to note that it **impossible to calculate and visualize the actual fold change**. This means that depending on the variance protein groups with marginal change can have the exact same Z-Score as proteins with great folder changes. 
+The heatmap is a great tool to visualize multiple conditions. In almost all cases, the rows are normalized to a mean of zero and unit variance ([Z-Score](https://en.wikipedia.org/wiki/Standard_score)). This means that the mean of each row is equal to zero and that a Z-Score of 1 indicates that it is 1 x variance away from the mean. While this normalization is very powerful (otherwise the heatmap would actually likely not show the change in the samples but rather the abundance of proteins), it is important to note that it **impossible to calculate and visualize the actual fold change** using Z-Scores. This means that depending on the variance protein groups with marginal change can have the exact same Z-Score as proteins with great folder changes. 
 To illustrate, we have plotted here two genes with G1( log2 fold change > 5) and G2( log2 fold change < 0.3) as a boxplot using the log2 intensity. On the right side, a heatmap using the Z-Score normalized values. 
 ![image](https://github.com/hnolCol/instantclue/assets/24191910/30a25210-5c45-4b88-8816-e6272725421b)
 Notably, the Z-Score color code is almost identical to each other even though the fold changes are very different. 
 
+### Step 1D Enrichment
 
-
-
-
-
-
+The output columns explained:
+* **numericColumn**: the column that was used for testing
+* **categoricalColumn**: the column from which the category was extracted. Only relevant if you have more than one categorical column selected
+* **category**: the name of the category (GOTerm, MitoPathway)
+* **U-statistic**: U-statistic
+* **P-value**: p-value from a U-test
+* **-log10 p-value**: The p-value in -log10 scale.
+* **Adj. p-value: FDR adjusted p-value
+* **categorySize**: the number of proteins annotated by the specific term
+* **categorySize(noNaN)**: same as above but filtered for NaN
+* **mean**: The average of the values in a numeric column (e.g. log2 FC) for the rows/features annotated by the specific term
+* **median**: as above but median 
+* **stdev**: standard deviation of the numeric values in the group.
+* **difference(toRest)**: Difference between the numeric values between the annotated group vs the rest
+* **labels**: values extracted from the “label-column” 
 
 
 
