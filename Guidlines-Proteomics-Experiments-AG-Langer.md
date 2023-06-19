@@ -36,6 +36,7 @@ This information is required for a MitoCube submission and upon submission you w
 In the next slide, you may report key figures that you can extract from the result file. 
 
 * Number of protein groups detected
+* Number of protein groups quantified in each sample
 * Number of protein groups quantified in all samples
 * Number of MitoCarta 3.0 and MitoCop (Human) proteins detected
 
@@ -53,6 +54,15 @@ Please note that counting the rows provides the number of proteins **groups**, n
 
 </details>
 
+
+
+<details>
+<summary>Number of protein groups quantified in each sample </summary>
+
+The easiest way to get this number is to perform a boxplot analysis and extract the values from there. Conveniently, you also get more information about the log2 LFQ intensity distribution. 
+
+</details>
+
 <details>
 <summary>Number of protein groups quantified in all samples</summary>
 Delete all non-valid (e.g. NaN) containing rows and count the number.
@@ -66,6 +76,8 @@ Alternatively, you can count the valid values per row using:
 2. Find the context menu **Column Operation**..**Counting*..*Count valid values in row (Selection)* which create a new column in the Integer treeview. Named as *Count(sample1,sample2...)* containing the number of valid values in each row. 
 </details>
 
+
+These basic statistics provide a first glance at the a) coverage of the proteome/mitoproteome b) 
 
 
 
