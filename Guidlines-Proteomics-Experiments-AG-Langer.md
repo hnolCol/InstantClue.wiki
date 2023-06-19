@@ -1,7 +1,7 @@
 
 This page provides guidelines when analyzing proteomics experiments.
 
-## Submission
+# Submission
 This section covers briefly the submission process in the langer lab. 
 Please discuss your experiments before the initial submission.
 Sample submissions are handled in the MitoCube web application. Please visit https://app.mitocube.com.You will receive a dataID (random string) as a unique identifier. 
@@ -18,11 +18,11 @@ General recommendations for whole cell proteome and mito enriched fraction exper
 The MitoCube app will notify you when your samples were processed, measured, and analysed using proteomics software such as MaxQuant, Spectronaut, or DIA-NN. 
 
 
-## Analyzing and reporting the results 
+# Analyzing and reporting the results 
 In this section, we will focus on reporting the results and analysing them (first steps). For more sophisticated statistics and analysis steps, please contact us. 
 Once you received the results file (usually named as YYYYMMDD_<ID>_<MitoCubeID>_basefile.xlsx), you can start using InstantClue or any other software. It is recommended to collect the graphs and statistics in a presentation. 
 
-### Step 1. Basic Statistics
+## Step 1. Basic Statistics
 
 Please collect the following information on the first slide.
 
@@ -43,8 +43,8 @@ In the next slide, you may report key figures that you can extract from the resu
 * Number of significantly regulated protein groups in each pairwise condition (if multiple) or ANOVA significant.
 * Number of significant MitoCarta protein groups (e.g. overlap between significant and MitoCarta 3.0) 
 
-Please find details instructions below for each statistic. 
 
+```Please find detailed instructions below for each statistic.```
 <details>
 <summary>Number of protein groups detected</summary>
 The number of rows in your Excel table minus the number of headers. 
@@ -76,12 +76,12 @@ Alternatively, you can count the valid values per row using:
 
 These basic statistics provide a first glance at the a) coverage of the proteome/mitoproteome b) the presence of outliers (if one sample has way fewer protein groups). 
 
-### Step 2. Groupings
+## Step 2. Groupings
 
 Before we go on, it is advisable to define some groupings. A grouping assigns Samples to a certain group (for example WT or KO, Control, Drug Treatment). You can find a detailed explanation in [this wiki](https://github.com/hnolCol/instantclue/wiki/Groupings).
 
 
-### Step 3. Principal Component Analysis 
+## Step 3. Principal Component Analysis 
 
 The principal component analysis (watch this [great youtube video](https://www.youtube.com/watch?v=HMOI_lkzW08) if don't know what a PCA is and does) is often utilized to obtain information on high dimensional datasets. The PCA identifies n-components that cover most of the variance in a dataset and hence provides a picture of the data in fewer dimensions without losing too much information (such as a 2D plot). In Instant Clue the PCA components names contain the percentage of explained variance in the component name (as an example: Component 0 (28%)). 
 
@@ -100,18 +100,37 @@ Example follows...
 
 The PCA analysis allows you to a) determine if your grouped samples cluster together, b) if there are outliers that separate from the rest of the samples of the same group and c) identify which grouping has the biggest effect on the proteome. 
 
-### Step 4. Volcano plots 
+## Step 4. Volcano plots 
 
 
 
-### Step 5. Heatmap 
+## Step 5. Heatmap 
 
 The heatmap is a great tool to visualize multiple conditions. In almost all cases, the rows are normalized to a mean of zero and unit variance ([Z-Score](https://en.wikipedia.org/wiki/Standard_score)). This means that the mean of each row is equal to zero and that a Z-Score of 1 indicates that it is 1 x variance away from the mean. While this normalization is very powerful (otherwise the heatmap would actually likely not show the change in the samples but rather the abundance of proteins), it is important to note that it **impossible to calculate and visualize the actual fold change** using Z-Scores. This means that depending on the variance protein groups with marginal change can have the exact same Z-Score as proteins with great folder changes. 
 To illustrate, we have plotted here two genes with G1( log2 fold change > 5) and G2( log2 fold change < 0.3) as a boxplot using the log2 intensity. On the right side, a heatmap using the Z-Score normalized values. 
 ![image](https://github.com/hnolCol/instantclue/assets/24191910/30a25210-5c45-4b88-8816-e6272725421b)
-Notably, the Z-Score color code is almost identical to each other even though the fold changes are very different. 
 
-### Step 1D Enrichment
+Notably, the Z-Score color code is almost identical to each other even though the fold changes are very different. Therefore, keep in mind that due to the Z-Score Normalization, proteins of the same direction ar grouped together but this is not based on the fold change (e.g. the strength of the regulation). If you are interested in showing the fold change this can also be done by using a normalization to a specific group (for example wild-type control). However, in case of numerous groupings (Genotype and Treatment) this might to appropiate to the normalization to an inappropiate group. 
+
+### Should I filter the data prior to plotting the heatmap? 
+
+In general, yes. Showing the heatmap with all identified proteins is in our view almost never useful. Since only a fraction of the proteins is regulated (usually about 10-20%) you would display 80% non-interesting information in the heatmap. 
+Hence, you should filter based on the question you have and based on the criteria a protein has to fulfill to be a potential candidate. 
+here are some ideas and examples. 
+We do **not** recommend filtering directly for MitoCarta3.0 proteins but rather first check how all proteins behave based on the required criteria and then you may filter for mitochondrial proteins. 
+
+1. ANOVA significance (What kind of proteins are regulated in any of the conditions?)  
+2. 2W ANOVA - Interaction p-value. If you have multiple groupings, an N-WAY ANOVA (or equivalent model to incorporate multiple groupings) should be calculated. Let's assume you have a Genotype Grouping (WT vs KO) and a Treatment (CTRL vs DRUG) and you would like to find out which proteins do behave differently to the treatment depending on the genotype. The interaction p-value (Genotype * Treatment) below a certain threshold (for example 0.01) yields a list of proteins which can then be displayed in a heatmap. 
+2. Significant hits in a pairwise comparison. (Please note that in a case of a _simple_ KO vs WT dataset, we highly recommend using the _log2-FC-normalization_ strategy, see blow) instead of a Z-Score-based normalization. 
+
+
+### Normalization 
+
+
+<details><summary>Z-Score</summary></details>
+<details><summary>log2FoldChange</summary></details>
+
+## Step 1D Enrichment
 
 Please cite the [original paper](https://pubmed.ncbi.nlm.nih.gov/23176165/) if you are using the 1D enrichment technique. It aims to identify systematically changed groups of proteins/features. In the case of proteomics, the groups are defined by a certain categorical annotation such as pathways (for example; Glycolysis) or a localization (for example; all proteins of the inner mitochondrial membrane). This systematic change/shift can be tested for in a variety of columns, exemplary log2 fold changes, intensities, and -log10 p-value. Most cases will be applied to log2 fold changes and the result helps to answer questions like: What are the systematic up or down-regulated pathways? Is there a systematic shift in all mitochondrial proteins? 
 
