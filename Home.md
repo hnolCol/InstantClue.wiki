@@ -8,6 +8,10 @@ Please use the sidebar on the right side to navigate through the Wiki.
 
 The original website is [www.instantclue.de](https://www.instantclue.de). To report a bug or request a new feature please use GitHub's [issues](https://github.com/hnolCol/instantclue/issues) and [discussions](https://github.com/hnolCol/instantclue/discussions), respectively.
 
+### Guideline for Langer Lab (Proteomics Experiments)
+
+Please visit [the guidelines page](https://github.com/hnolCol/instantclue/wiki/Guidlines-Proteomics-Experiments-AG-Langer) to follow the Langer lab proteomics experiment guidelines on how to report and analyse (first steps) a proteomic experiment. 
+
 ### Citation
 
 In 2018 the first version of InstantClue has been published and was widely used ([original publication](https://www.nature.com/articles/s41598-018-31154-6)). Therefore we decided to further extend the workflow by several tools/widgets and face-lifted the graphical user interface. A publication describing this major updates is pending. Any acknowledgement in your publication of our software is highly appreciated. 
