@@ -4,7 +4,7 @@ This page provides guidelines when analyzing proteomics experiments.
 ## Submission
 This section covers briefly the submission process in the langer lab. 
 Please discuss your experiments before the initial submission.
-Sample submissions are handled in the MitoCube web application. Please visit https://app.mitocube.com.You will receive a dataID (random string) as an unique identifier. 
+Sample submissions are handled in the MitoCube web application. Please visit https://app.mitocube.com.You will receive a dataID (random string) as a unique identifier. 
 
 General recommendations for whole cell proteome and mito enriched fraction experiments. 
 
@@ -19,10 +19,10 @@ The MitoCube app will notify you when your samples were processed, measured, and
 
 
 ## Analyzing and reporting the results 
-In this section, we will focus on reporting the results and analysis them (first steps). For more sophisticated statistics and analysis steps, please contact us. 
+In this section, we will focus on reporting the results and analysing them (first steps). For more sophisticated statistics and analysis steps, please contact us. 
 Once you received the results file (usually named as YYYYMMDD_<ID>_<MitoCubeID>_basefile.xlsx), you can start using InstantClue or any other software. It is recommended to collect the graphs and statistics in a presentation. 
 
-### Basic Statistics
+### Step 1. Basic Statistics
 
 Please collect the following information on the first slide.
 
@@ -51,10 +51,7 @@ The number of rows in your Excel table minus the number of headers.
 Alternatively, upload the data into InstantClue. Next to the data frame name, the dimension of the data is shown. The first number corresponds to the number of rows (e.g. proteins). Please note, that this is not applicable for files in which peptides are reported since there are likely duplicated protein group entries.
 
 Please note that counting the rows provides the number of proteins **groups**, not proteins. To obtain the number of proteins (e.g. unique Uniprot identifier, we first have to explode (separate cell content by ";" and create a new row for each Uniprot ID) in the Protein ID column and remove duplicates as shown below.
-
 </details>
-
-
 
 <details>
 <summary>Number of protein groups quantified in each sample </summary>
@@ -67,17 +64,57 @@ The easiest way to get this number is to perform a boxplot analysis and extract 
 <summary>Number of protein groups quantified in all samples</summary>
 Delete all non-valid (e.g. NaN) containing rows and count the number.
 1. Select all log2 LFQ columns (named as your samples) in the **Numeric Floats** data treeview. 
-2. Right-click to open the context menu, and find the sub-menu **Filter**..**NaN Filter (Rows)**..**Any==NaN** (Any indicates that any cell may contain a NaN, in contrast, All indicates that all cells must be NaN to filter out the specific row. 
+2. Right-click to open the context menu, and find the sub-menu **Filter** .. **NaN Filter (Rows)**..**Any==NaN** (Any indicates that any cell may contain a NaN, in contrast, All indicates that all cells must be NaN to filter out the specific row. 
 
 Please note that the filtering will delete the rows and not create a new data frame, hence you might have to reload the data.
 Alternatively, you can count the valid values per row using:
 
 1. Select all log2 LFQ columns
-2. Find the context menu **Column Operation**..**Counting*..*Count valid values in row (Selection)* which create a new column in the Integer treeview. Named as *Count(sample1,sample2...)* containing the number of valid values in each row. 
+2. Find the context menu **Column Operation** .. **Counting* .. *Count valid values in row (Selection)* which create a new column in the Integer treeview. Named as *Count(sample1,sample2...)* containing the number of valid values in each row. 
 </details>
 
 
-These basic statistics provide a first glance at the a) coverage of the proteome/mitoproteome b) 
+These basic statistics provide a first glance at the a) coverage of the proteome/mitoproteome b) the presence of outliers (if one sample has way fewer protein groups). 
+
+### Step 2. Groupings
+
+Before we go on, it is advisable to define some groupings. A grouping assigns Samples to a certain group (for example WT or KO, Control, Drug Treatment). You can find a detailed explanation in [this wiki](https://github.com/hnolCol/instantclue/wiki/Groupings).
+
+
+### Step 3. Principal Component Analysis 
+
+The principal component analysis (watch this [great youtube video](https://www.youtube.com/watch?v=HMOI_lkzW08) if don't know what a PCA is and does) is often utilized to obtain information on high dimensional datasets. The PCA identifies n-components that cover most of the variance in a dataset and hence provides a picture of the data in fewer dimensions without losing too much information (such as a 2D plot). In Instant Clue the PCA components names contain the percentage of explained variance in the component name (as an example: Component 0 (28%)). 
+
+1. Select the log2 LFQ intensity columns
+2. Find in the context menu - **Value transformation** .. **Dimensional reduction** .. **PCA Projection**
+
+This will create a new dataset and adds the before-assigned groupings to the dataset which makes it very easy to label the chart now. 
+
+1. Drag & Drop the first two numeric float column headers to the Numeric receiver box. 
+2. Select **scatter plot** as the plot type. 
+3. Drag & Drop **all the grouping names** (examples Genotype, Treatment) onto the color icon. 
+
+> The PCA components are ordered by explained variance. Hence, if samples are separated on the x-axis based on a specific grouping (for example Genotype) while other groupings separate on the y-axis this indicates that the first grouping (x-axis, highest variance explained) has a greater impact on the proteome in comparison to the second grouping. 
+
+Example follows...
+
+The PCA analysis allows you to a) determine if your grouped samples cluster together, b) if there are outliers that separate from the rest of the samples of the same group and c) identify which grouping has the biggest effect on the proteome. 
+
+### Step 4. Volcano plots 
+
+
+
+
+
+### Step 5. Heatmap 
+
+The heatmap is a great tool to visualize multiple conditions. In almost all cases, the rows are normalized to a mean of zero and unit variance ([Z-Score](https://en.wikipedia.org/wiki/Standard_score)). This means that the mean of each row is equal to zero and that a Z-Score of 1 indicates that it is 1 x variance away from the mean. While this normalization is very powerful (otherwise the heatmap would actually likely not show the change in the samples but rather the abundance of proteins), it is important to note that it **impossible to calculate and visualize the actual fold change**. This means that depending on the variance protein groups with marginal change can have the exact same Z-Score as proteins with great folder changes. 
+To illustrate, we have plotted here two genes with G1( log2 fold change > 5) and G2( log2 fold change < 0.3) as a boxplot using the log2 intensity. On the right side, a heatmap using the Z-Score normalized values. 
+![image](https://github.com/hnolCol/instantclue/assets/24191910/30a25210-5c45-4b88-8816-e6272725421b)
+Notably, the Z-Score color code is almost identical to each other even though the fold changes are very different. 
+
+
+
 
 
 
