@@ -113,6 +113,12 @@ Notably, the Z-Score color code is almost identical to each other even though th
 
 ### Step 1D Enrichment
 
+Please cite the [original paper](https://pubmed.ncbi.nlm.nih.gov/23176165/) if you are using the 1D enrichment technique. It aims to identify systematically changed groups of proteins/features. In the case of proteomics, the groups are defined by a certain categorical annotation such as pathways (for example; Glycolysis) or a localization (for example; all proteins of the inner mitochondrial membrane). This systematic change/shift can be tested for in a variety of columns, exemplary log2 fold changes, intensities, and -log10 p-value. Most cases will be applied to log2 fold changes and the result helps to answer questions like: What are the systematic up or down-regulated pathways? Is there a systematic shift in all mitochondrial proteins? 
+
+> Please note that the 1D enrichment on a log2 fold change would fail to identify pathways if Half of the proteins are up and the other half is down-regulated because it is not considered a systematic (e.g. all up / down) shift. For such enrichment tests, please visit the Fisher enrichment test section. 
+
+The U-test can be performed using different alternatives (two-sided, greater, smaller). It is recommended to use two-sided (default) to identify systematic up- and down regulations. 
+
 The output columns explained:
 * **numericColumn**: the column that was used for testing
 * **categoricalColumn**: the column from which the category was extracted. Only relevant if you have more than one categorical column selected
@@ -120,7 +126,7 @@ The output columns explained:
 * **U-statistic**: U-statistic
 * **P-value**: p-value from a U-test
 * **-log10 p-value**: The p-value in -log10 scale.
-* **Adj. p-value: FDR adjusted p-value
+* **Adj. p-value**: FDR adjusted p-value
 * **categorySize**: the number of proteins annotated by the specific term
 * **categorySize(noNaN)**: same as above but filtered for NaN
 * **mean**: The average of the values in a numeric column (e.g. log2 FC) for the rows/features annotated by the specific term
