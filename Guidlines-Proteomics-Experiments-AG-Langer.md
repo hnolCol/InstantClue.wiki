@@ -8,28 +8,28 @@ Sample submissions are handled in the MitoCube web application. Please visit htt
 
 General recommendations for whole cell proteome and mito enriched fraction experiments. 
 
-1. Number of replicates: 5
+1. Number of replicates: **`5`**
 2. For cell culture experiments: Please use a 6cm dish, scrape cells in PBS, pellet them in a centrifuge, and freeze the pellet at -80°C.
-3. Minimal amount: 20 µg from tissues
+3. Minimal amount: **`20 µg`** from tissues
 4. Noteworthy, if you have samples prepared for SDS-PAGE/Western blot (e.g. in Laemmli buffer) we can also process them. But all samples/replicates must be prepared in the same way. 
 
 > Please contact us if you plan to perform a pulseSILAC, SILAC or Phospho-, Gly-Gly remnant enrichment experiment. 
 
-The MitoCube app will notify you when your samples were processed, measured, and analysed using proteomics software such as MaxQuant, Spectronaut, or DIA-NN. 
+The MitoCube app will notify you when your samples were processed, measured, and analyzed using proteomics software such as MaxQuant, Spectronaut, or DIA-NN. 
 
 
 # Analyzing and reporting the results 
-In this section, we will focus on reporting the results and analysing them (first steps). For more sophisticated statistics and analysis steps, please contact us. 
+In this section, we will focus on reporting the results and analyzing the data (first steps). The guidelines should help you to collect fundamental information about your proteomics data and present a standardized way of data presentation in the lab. For more sophisticated statistics and analysis steps, please contact us. 
 Once you received the results file (usually named as YYYYMMDD_<ID>_<MitoCubeID>_basefile.xlsx), you can start using InstantClue or any other software. It is recommended to collect the graphs and statistics in a presentation. 
 
 ## Step 1. Basic Statistics
 
 Please collect the following information on the first slide.
 
-* Date 
-* Cell Type and Organism 
+* **`Date`**
+* **`Cell Type`** and **`Organism`** 
 * Lysis conditions (if tissue, in case of the cell culture-based experiments, we perform the lysis). 
-* Experimentator and Contact
+* **`Experimentator`** and **`Contact information`**
 
 This information is required for a MitoCube submission and upon submission you will receive an email with key figures and information about your project, hence you can just take the information from the email. 
 
@@ -107,10 +107,10 @@ A **volcano plot** is a 2D scatter plot using the log2 fold change as the x-axis
 
 In your baseFile Excel file, you will find the pairwise comparisons usually consisting of 4 columns (usually identifiable by a block of colors). These columns get the suffix with the comparison, for example, KO_WT => meaning log2(KO/WT). Hence a log2 fold change below 0 means that the value in WT is higher (the ratio KO/WT is below 1) indicating the protein is down-regulated in KO compared to WT. Conversely, a log2 fold change above 0 would indicate upregulation in the KO condition. 
 Columns you should find in your baseFile: 
-* -log10 p-value 
-* q-value (local FDR, which allows you to define the FDR cutoff)
-* log2FC the log2 fold change, please note that this column is sometimes called Difference instead of log2FC. Since the LFQ intensities are transformed into log2 space, to calculate the fold change we actually use the difference due to the log rule: log(a) - lob(b) = log(a/b).
-* T-test statistics (the statistic to calculate the p-value). 
+* **`-log10 p-value`** 
+* **`q-value`** (local FDR, which allows you to define the FDR cutoff)
+* **`log2FC`** the log2 fold change, please note that this column is sometimes called Difference instead of log2FC. Since the LFQ intensities are transformed into log2 space, to calculate the fold change we actually use the difference due to the log rule: log(a) - lob(b) = log(a/b). Below, you can find a table with common linear - log2 fold change conversions.
+* **`T-test statistics`** (the statistic to calculate the p-value). 
 
 For a volcano plot, we will use the -log10 p-value as well as the log2FC column. 
 Please see below a table converting **linear scale** vs **log2 scale**.
@@ -128,7 +128,7 @@ Please see below a table converting **linear scale** vs **log2 scale**.
 | 0.2  | -2.32        |
 
 It is highly recommended to always report and plot log2 fold changes due to the fact that they are centered around zero and up- and down-regulation have the same distance to a fold change of 1 (e.g. log2FC = 0).
-Before, we move on to actually plotting a volcano plot, a short introduction about the False discovery rate. It is of particular importance, that you label significant proteins in your volcano plot by a FDR cutoff. Controlling for a FDR (q-value) is important due to the fact that we perform a test for significant (e.g. t-test, SAM statistics) thousands of times and run into the so-called [multiple testing problem](https://en.wikipedia.org/wiki/Multiple_comparisons_problem). For example, if 1000 independent tests are performed, each at level α = 0.05, we expect 0.05 × 1000 = 50 significant tests to occur when all null hypotheses are true. You can test this yourself, by generating a 1000 (rows) x 6 (columns) random (function rand()) matrix in Excel and testing each row (first three rows vs last rows) using a t-test. You will find that 0.05 * 1000 rows will have a p-value below 0.05.
+Before, we move on to actually plotting a volcano plot, a short introduction about the False discovery rate. It is of particular importance, that you label significant proteins in your volcano plot by a FDR cutoff. Controlling for an FDR (q-value) is important due to the fact that we perform a test for significant (e.g. t-test, SAM statistics) thousands of times and run into the so-called [multiple testing problem](https://en.wikipedia.org/wiki/Multiple_comparisons_problem). For example, if 1000 independent tests are performed, each at level α = 0.05, we expect 0.05 × 1000 = 50 significant tests to occur when all null hypotheses are true. You can test this yourself, by generating a 1000 (rows) x 6 (columns) random (function rand()) matrix in Excel and testing each row (first three rows vs last rows) using a t-test. You will find that 0.05 * 1000 rows will have a p-value below 0.05.
 > Noteworthy, the False discovery rate (FDR) is defined as the expected percentage of false positives among all the claimed positives.
 
 The FDR is calculated based on a permutation-based approach indicating that the group labels (e.g. KO vs WT) are permutated from which a null distribution is derived. 
@@ -164,13 +164,18 @@ We do **not** recommend filtering directly for MitoCarta3.0 proteins but rather 
 <details><summary>Z-Score</summary></details>
 <details><summary>log2FoldChange</summary></details>
 
+
 ## Step 1D Enrichment
+
+### Introduction 
 
 Please cite the [original paper](https://pubmed.ncbi.nlm.nih.gov/23176165/) if you are using the 1D enrichment technique. It aims to identify systematically changed groups of proteins/features. In the case of proteomics, the groups are defined by a certain categorical annotation such as pathways (for example; Glycolysis) or a localization (for example; all proteins of the inner mitochondrial membrane). This systematic change/shift can be tested for in a variety of columns, exemplary log2 fold changes, intensities, and -log10 p-value. Most cases will be applied to log2 fold changes and the result helps to answer questions like: What are the systematic up or down-regulated pathways? Is there a systematic shift in all mitochondrial proteins? 
 
 > Please note that the 1D enrichment on a log2 fold change would fail to identify pathways if Half of the proteins are up and the other half is down-regulated because it is not considered a systematic (e.g. all up / down) shift. For such enrichment tests, please visit the Fisher enrichment test section. 
 
 The U-test can be performed using different alternatives (two-sided, greater, smaller). It is recommended to use two-sided (default) to identify systematic up- and down regulations. 
+
+### Output Columns
 
 The output columns explained:
 * **numericColumn**: the column that was used for testing
@@ -187,6 +192,10 @@ The output columns explained:
 * **stdev**: standard deviation of the numeric values in the group.
 * **difference(toRest)**: Difference between the numeric values between the annotated group vs the rest
 * **labels**: values extracted from the “label-column” 
+
+
+### Visualizing the results 
+
 
 
 
