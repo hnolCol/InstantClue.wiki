@@ -102,19 +102,53 @@ The PCA analysis allows you to a) determine if your grouped samples cluster toge
 
 ## Step 4. Volcano plots 
 
+### Introduction
+A **volcano plot** is a 2D scatter plot using the log2 fold change as the x-axis and the -log10 p-value on the y-axis. The name originates from the fact the proteins that are strongly up- or down-regulated (high absolute log2 fold change) and have a low p-value (more significant) will appear in the top-left (down) and top-right(up) corners. While the volcano plot is an extremely powerful tool to visualize a pairwise comparison it is in general limited to two conditions (e.g. KO vs WT). You can combine multiple volcano plots to incorporate multiple comparisons, however for the illustration of numerous conditions it is not suited.
+
+In your baseFile Excel file, you will find the pairwise comparisons usually consisting of 4 columns (usually identifiable by a block of colors). These columns get the suffix with the comparison, for example, KO_WT => meaning log2(KO/WT). Hence a log2 fold change below 0 means that the value in WT is higher (the ratio KO/WT is below 1) indicating the protein is down-regulated in KO compared to WT. Conversely, a log2 fold change above 0 would indicate upregulation in the KO condition. 
+Columns you should find in your baseFile: 
+* -log10 p-value 
+* q-value (local FDR, which allows you to define the FDR cutoff)
+* log2FC the log2 fold change, please note that this column is sometimes called Difference instead of log2FC. Since the LFQ intensities are transformed into log2 space, to calculate the fold change we actually use the difference due to the log rule: log(a) - lob(b) = log(a/b).
+* T-test statistics (the statistic to calculate the p-value). 
+
+For a volcano plot, we will use the -log10 p-value as well as the log2FC column. 
+Please see below a table converting **linear scale** vs **log2 scale**.
+
+| linear fold change      | log2 fold change |
+| ----------- | ----------- |
+| 5      | 2.32       |
+| 4   | 2        |
+| 3   | 1.58        |
+| 2   | 1        |
+| 1   | 0        |
+| 0.5  | -1        |
+| 0.33  | -1.58        |
+| 0.25  | -2        |
+| 0.2  | -2.32        |
+
+It is highly recommended to always report and plot log2 fold changes due to the fact that they are centered around zero and up- and down-regulation have the same distance to a fold change of 1 (e.g. log2FC = 0).
+Before, we move on to actually plotting a volcano plot, a short introduction about the False discovery rate. It is of particular importance, that you label significant proteins in your volcano plot by a FDR cutoff. Controlling for a FDR (q-value) is important due to the fact that we perform a test for significant (e.g. t-test, SAM statistics) thousands of times and run into the so-called [multiple testing problem](https://en.wikipedia.org/wiki/Multiple_comparisons_problem). For example, if 1000 independent tests are performed, each at level α = 0.05, we expect 0.05 × 1000 = 50 significant tests to occur when all null hypotheses are true. You can test this yourself, by generating a 1000 (rows) x 6 (columns) random (function rand()) matrix in Excel and testing each row (first three rows vs last rows) using a t-test. You will find that 0.05 * 1000 rows will have a p-value below 0.05.
+> Noteworthy, the False discovery rate (FDR) is defined as the expected percentage of false positives among all the claimed positives.
+
+The FDR is calculated based on a permutation-based approach indicating that the group labels (e.g. KO vs WT) are permutated from which a null distribution is derived. 
+
+### 
+
+### Color/Size coding
 
 
 ## Step 5. Heatmap 
 
-The heatmap is a great tool to visualize multiple conditions. In almost all cases, the rows are normalized to a mean of zero and unit variance ([Z-Score](https://en.wikipedia.org/wiki/Standard_score)). This means that the mean of each row is equal to zero and that a Z-Score of 1 indicates that it is 1 x variance away from the mean. While this normalization is very powerful (otherwise the heatmap would actually likely not show the change in the samples but rather the abundance of proteins), it is important to note that it **impossible to calculate and visualize the actual fold change** using Z-Scores. This means that depending on the variance protein groups with marginal change can have the exact same Z-Score as proteins with great folder changes. 
+The heatmap is a great tool to visualize multiple conditions. In almost all cases, the rows are normalized to a mean of zero and unit variance ([Z-Score](https://en.wikipedia.org/wiki/Standard_score)). This means that the mean of each row is equal to zero and that a Z-Score of 1 indicates that it is 1 x variance away from the mean. While this normalization is very powerful (otherwise the heatmap would likely not show the change in the samples but rather the abundance of proteins), it is important to note that it **impossible to calculate and visualize the actual fold change** using Z-Scores. This means that depending on the variance protein groups with marginal change can have the same Z-Score as proteins with great folder changes. 
 To illustrate, we have plotted here two genes with G1( log2 fold change > 5) and G2( log2 fold change < 0.3) as a boxplot using the log2 intensity. On the right side, a heatmap using the Z-Score normalized values. 
 ![image](https://github.com/hnolCol/instantclue/assets/24191910/30a25210-5c45-4b88-8816-e6272725421b)
 
-Notably, the Z-Score color code is almost identical to each other even though the fold changes are very different. Therefore, keep in mind that due to the Z-Score Normalization, proteins of the same direction ar grouped together but this is not based on the fold change (e.g. the strength of the regulation). If you are interested in showing the fold change this can also be done by using a normalization to a specific group (for example wild-type control). However, in case of numerous groupings (Genotype and Treatment) this might to appropiate to the normalization to an inappropiate group. 
+Notably, the Z-Score color code is almost identical to each other even though the fold changes are very different. Therefore, keep in mind that due to the Z-Score Normalization, proteins of the same direction are grouped together but this is not based on the fold change (e.g. the strength of the regulation). If you are interested in showing the fold change this can also be done by using a normalization to a specific group (for example wild-type control). However, in the case of numerous groupings (Genotype and Treatment) this might appropiate to the normalization of an inappropriate group. 
 
-### Should I filter the data prior to plotting the heatmap? 
+### Should I filter the data before plotting the heatmap? 
 
-In general, yes. Showing the heatmap with all identified proteins is in our view almost never useful. Since only a fraction of the proteins is regulated (usually about 10-20%) you would display 80% non-interesting information in the heatmap. 
+In general, yes. Showing the heatmap with all identified proteins is in our view rarely useful. Since only a fraction of the proteins is regulated (usually about 10-20%) you would display 80% non-interesting information in the heatmap. 
 Hence, you should filter based on the question you have and based on the criteria a protein has to fulfill to be a potential candidate. 
 here are some ideas and examples. 
 We do **not** recommend filtering directly for MitoCarta3.0 proteins but rather first check how all proteins behave based on the required criteria and then you may filter for mitochondrial proteins. 
