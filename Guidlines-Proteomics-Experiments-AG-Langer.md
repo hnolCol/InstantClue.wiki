@@ -18,7 +18,7 @@ General recommendations for whole cell proteome and mito enriched fraction exper
 The MitoCube app will notify you when your samples were processed, measured, and analyzed using proteomics software such as MaxQuant, Spectronaut, or DIA-NN. 
 
 
-# Analyzing and reporting the results 
+# Analyzing and visualize data
 In this section, we will focus on reporting the results and analyzing the data (first steps). The guidelines should help you to collect fundamental information about your proteomics data and present a standardized way of data presentation in the lab. For more sophisticated statistics and analysis steps, please contact us. 
 Once you received the results file (usually named as YYYYMMDD_<ID>_<MitoCubeID>_basefile.xlsx), you can start using InstantClue or any other software. It is recommended to collect the graphs and statistics in a presentation. 
 
@@ -162,7 +162,30 @@ We do **not** recommend filtering directly for MitoCarta3.0 proteins but rather 
 
 
 <details><summary>Z-Score</summary></details>
-<details><summary>log2FoldChange</summary></details>
+<details><summary>log2FoldChange</summary>
+
+**`Introduction`**
+In this normalization strategy, we are focusing on displaying the log2 fold change by normalizing each row to the median of a specific group. The input for the heatmap is the log2 LFQ intensity matrix (labeled as your samples). Then we normalize all data to the median of a certain group (for example WT-Control) for each row by subtracting each value in a row by the row median of that group. This will yield a matrix that consists of log2-fold changes to the specific group. (Of note, due to the log2 LFQ intensities and the log rule: log(a) - log(b) = log(a/b), the subtraction results in the log2 fold change. In more detail, assume the following table with three WTs and three samples for KO. First, we calculate the Median of WT-Ctrl for each row. Then, from each value subtract the median. The values that were used to calculate the median (e.g. the normalization value) should be close to 0. Please note that this normalization strategy, similar to the Z-Score normalization, is independent of the initial abundance value (log2 LFQ intensity). 
+
+|Protein|WT-Ctrl_01|WT-Ctrl_02|WT-Ctrl_03|KO1_01|KO1_02|KO1_03|**Median WT-Ctrl**|norm_WT-Ctrl_01|norm_WT-Ctrl_02|norm_WT-Ctrl_03|norm_KO1_01|norm_KO1_02|norm_KO1_03|
+|-------|----------|----------|----------|------|------|------|--------------|---------------|---------------|---------------|-----------|-----------|-----------|
+|P1     |10.20     |11.2      |10.5      |14.2  |15    |14.6  |**10.50**         |\-0.30         |0.70           |0.00           |3.70       |4.50       |4.10       |
+|P2     |12.20     |13.1      |12.5      |13.2  |12    |12.3  |**12.50**         |\-0.30         |0.60           |0.00           |0.70       |\-0.50     |\-0.20     |
+|P3     |22.23     |23        |21.8      |18.2  |18.5  |18.9  |**22.23**        |0.00           |0.77           |\-0.43         |\-4.03     |\-3.73     |\-3.33     |
+|P4     |29.30     |29.23     |29.89     |30.2  |31    |30.8  |**29.30**         |0.00           |\-0.07         |0.59           |0.90       |1.70       |1.50       |
+|       |          |          |          |      |      |      |              |               |               |               |           |           |           |
+
+**`How to perform the normalization in Instant Clue.`**
+
+
+
+**`Challenges.`**
+
+In the case of multiple groupings and groups (e.g. Treatment, Genotype) it is quite tricky to pick a suitable normalization value. You can in principle use multiple normalization groups (for example WT-ctrl and KO-Ctrl, when you have a treatment grouping in addition) but then you will lose the information between WT and KO Ctrls since they will both be normalized to their medians. In addition, labeling that in a heatmap might be challenging. In general, all values in a heatmap should be normalized in the exact same way to make the colors in the different columns comparable. 
+
+
+
+</details>
 
 
 ## Step 1D Enrichment
