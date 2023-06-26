@@ -39,7 +39,6 @@ In the next slide, you may report key figures that you can extract from the resu
 * Number of protein groups quantified in each sample
 * Number of protein groups quantified in all samples
 * Number of MitoCarta 3.0 and MitoCop (Human) proteins detected
-
 * Number of significantly regulated protein groups in each pairwise condition (if multiple) or ANOVA significant.
 * Number of significant MitoCarta protein groups (e.g. overlap between significant and MitoCarta 3.0) 
 
@@ -47,21 +46,26 @@ In the next slide, you may report key figures that you can extract from the resu
 ```Please find detailed instructions below for each statistic.```
 <details>
 <summary>Number of protein groups detected</summary>
-The number of rows in your Excel table minus the number of headers. 
-Alternatively, upload the data into InstantClue. Next to the data frame name, the dimension of the data is shown. The first number corresponds to the number of rows (e.g. proteins). Please note, that this is not applicable for files in which peptides are reported since there are likely duplicated protein group entries.
 
-Please note that counting the rows provides the number of proteins **groups**, not proteins. To obtain the number of proteins (e.g. unique Uniprot identifier, we first have to explode (separate cell content by ";" and create a new row for each Uniprot ID) in the Protein ID column and remove duplicates as shown below.
+The number of rows in your Excel table minus the number of headers. 
+Alternatively, upload the data into InstantClue. Next to the data frame name, the dimension of the data is shown. The first number corresponds to the number of rows (e.g. proteins). Please note, that this is not applicable for files in which peptides are reported since there are likely duplicated protein group entries. Please note that counting the rows provides the number of proteins **groups**, not proteins. To obtain the number of proteins (e.g. unique Uniprot identifier, we first have to explode (separate cell content by ";" and create a new row for each Uniprot ID) in the Protein ID column and remove duplicates as shown below.
 </details>
 
 <details>
 <summary>Number of protein groups quantified in each sample </summary>
 
+
+
+**`Boxplot Summary Data`**
 The easiest way to get this number is to perform a boxplot analysis and extract the values from there. Conveniently, you also get more information about the log2 LFQ intensity distribution. 
 
 </details>
 
 <details>
 <summary>Number of protein groups quantified in all samples</summary>
+
+**`Filtering Rows Containing NaN in any Column`**
+
 Delete all non-valid (e.g. NaN) containing rows and count the number.
 1. Select all log2 LFQ columns (named as your samples) in the **Numeric Floats** data treeview. 
 2. Right-click to open the context menu, and find the sub-menu **Filter** .. **NaN Filter (Rows)**..**Any==NaN** (Any indicates that any cell may contain a NaN, in contrast, All indicates that all cells must be NaN to filter out the specific row. 
@@ -72,6 +76,25 @@ Alternatively, you can count the valid values per row using:
 1. Select all log2 LFQ columns
 2. Find the context menu **Column Operation** .. **Counting* .. *Count valid values in row (Selection)* which create a new column in the Integer treeview. Named as *Count(sample1,sample2...)* containing the number of valid values in each row. 
 </details>
+
+
+<details>
+<summary>Number of MitoCarta 3.0 and MitoCop (Human) proteins detected</summary>
+
+**`Filtering Rows Containing NaN in any Column`**
+
+</details>
+
+<details>
+<summary>Number of significant MitoCarta protein groups (e.g. overlap between significant and MitoCarta 3.0)</summary>
+
+**`Categorical Countplot`**
+
+The categorical count plot allows us to visualize the counts of categorical values. It consists of three different plots (marplot visualizing the counts for the specific combinations. The combinations of categorical values of different columns are visualized using a line-point combination at the bottom of the plot.
+
+
+</details>
+
 
 
 These basic statistics provide a first glance at the a) coverage of the proteome/mitoproteome b) the presence of outliers (if one sample has way fewer protein groups). 
