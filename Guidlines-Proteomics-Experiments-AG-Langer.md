@@ -47,17 +47,23 @@ In the next slide, you may report key figures that you can extract from the resu
 <details>
 <summary>Number of protein groups detected</summary>
 
-The number of rows in your Excel table minus the number of headers. 
-Alternatively, upload the data into InstantClue. Next to the data frame name, the dimension of the data is shown. The first number corresponds to the number of rows (e.g. proteins). Please note, that this is not applicable for files in which peptides are reported since there are likely duplicated protein group entries. Please note that counting the rows provides the number of proteins **groups**, not proteins. To obtain the number of proteins (e.g. unique Uniprot identifier, we first have to explode (separate cell content by ";" and create a new row for each Uniprot ID) in the Protein ID column and remove duplicates as shown below.
+**`Excel`**
+The number of rows in your Excel table minus the number of headers equals the number of protein groups.
+Alternatively, upload the data into InstantClue. Next to the data frame name, the dimension of the data is shown. The first number corresponds to the number of rows (e.g. proteins). Please note, that this is not applicable for files in which **peptides** are reported since there are likely duplicated protein group entries. Please note that counting the rows provides the number of proteins **groups**, not proteins. To obtain the number of proteins (e.g. unique Uniprot identifier, we first have to explode (separate cell content by ";" and create a new row for each Uniprot ID) in the Protein ID column and remove duplicates as shown below.
 </details>
 
 <details>
 <summary>Number of protein groups quantified in each sample </summary>
 
 
-
 **`Boxplot Summary Data`**
-The easiest way to get this number is to perform a boxplot analysis and extract the values from there. Conveniently, you also get more information about the log2 LFQ intensity distribution. 
+The easiest way to get this number is to perform a boxplot analysis and extract the values from there. 
+1. Drag & Drop the log2 LFQ intensity columns onto the numeric receiver box. 
+2. Click on the boxplot icon on the right side (if not activated yet).
+3. Rightclick in the chart and select **Boxplot data**
+4. Noteworthy, you can use the context menu to copy the data into Excel. 
+
+Conveniently, you also get more information about the log2 LFQ intensity distribution and the normalization (equal distribution across samples).
 
 </details>
 
