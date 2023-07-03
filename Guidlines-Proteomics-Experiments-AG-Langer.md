@@ -74,7 +74,7 @@ Conveniently, you also get more information about the log2 LFQ intensity distrib
 
 Delete all non-valid (e.g. NaN) containing rows and count the number.
 1. Select all log2 LFQ columns (named as your samples) in the **Numeric Floats** data treeview. 
-2. Right-click to open the context menu, and find the sub-menu **Filter** .. **NaN Filter (Rows)**..**Any==NaN** (Any indicates that any cell may contain a NaN, in contrast, All indicates that all cells must be NaN to filter out the specific row. 
+2. Right-click to open the context menu, and find the sub-menu **Filter** .. **NaN Filter (Rows)**..**Any==NaN** (**`Any`** indicates that any cell may contain a NaN, in contrast, **`All`** indicates that all cells must be NaN to filter out the specific row. 
 
 Please note that the filtering will delete the rows and not create a new data frame, hence you might have to reload the data.
 Alternatively, you can count the valid values per row using:
