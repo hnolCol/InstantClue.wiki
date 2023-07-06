@@ -51,6 +51,10 @@ In the next slide, you may report key figures that you can extract from the resu
 **`Excel`**
 The number of rows in your Excel table minus the number of headers equals the number of protein groups.
 Alternatively, upload the data into InstantClue. Next to the data frame name, the dimension of the data is shown. The first number corresponds to the number of rows (e.g. proteins). Please note, that this is not applicable for files in which **peptides** are reported since there are likely duplicated protein group entries. Please note that counting the rows provides the number of proteins **groups**, not proteins. To obtain the number of proteins (e.g. unique Uniprot identifier, we first have to explode (separate cell content by ";" and create a new row for each Uniprot ID) in the Protein ID column and remove duplicates as shown below.
+
+> Note, the standard number of protein groups quantified in a whole proteome experiment is about 8000-10000 from cell culture. The number decreases if tissue (such as heart, muscle) with a higher dynamic range is utilized. 
+
+
 </details>
 
 <details>
@@ -74,7 +78,7 @@ The easiest way to get this number is to perform a boxplot analysis and extract 
 3. Rightclick in the chart and select **Boxplot data**
 4. Noteworthy, you can use the context menu to copy the data into Excel. 
 
-Conveniently, you also get more information about the log2 LFQ intensity distribution and the normalization (equal distribution across samples).
+Conveniently, you also get more information about the log2 LFQ intensity distribution and the normalization (equal distribution across samples). If the distribution of some samples is very different from the rest, it would indicate that this might be an outlier.
 
 **`Count valid values in columns`**
 
@@ -88,7 +92,7 @@ You can either just report the numbers in a table or you can plot the number of 
 The result should look like this (in this example: TutorialData02.txt using the count valid values function); the sample names on the x-axis and the number of valid values on the y-axis
 <img src="https://github.com/hnolCol/instantclue/assets/24191910/bd882564-07bb-4927-846e-eaec8095ee0c" width="60%"/>
 
-For sample numbers above 50, it might be recommended to use a boxplot simply showing the distribution of the number of quantified proteins.
+For sample numbers above 50, it is recommended to use a boxplot simply showing the distribution of the number of quantified proteins.
 
 > It is expected that the number of quantified proteins varies between 150-300 protein groups throughout a project. If you find a strong outlier (more than 1000 protein groups from the median for example). Please use other analysis tools such as PCA or correlation matrix to investigate if this sample should be excluded from the analysis. 
 
@@ -128,7 +132,7 @@ Alternatively, you can count the valid values per row using. This is not recomme
 
 **`Result`**
 
-Please report the number as _total number of protein groups_ / _protein groups quantified in all samples_
+Please report the number as _total number of protein groups_ / _protein groups quantified in all samples_. Usually, the fraction of full quantitative profiles should be around 70-80%. 
 
 > **Newly added in version 0.12.1**. The new version provides a function by selecting log2 LFQ columns, then right-click to open the context menu: *Column operation* .. *Counting* .. *Count valid values in rows (Frequency)*, which will provide a frequency table of the number of valid values. Please check the example below using Tutorial Data 02.txt and *9* LFQ intensity columns.
 >
@@ -156,7 +160,7 @@ To identify the number of significantly regulated protein groups that are also p
 
 **`Prerequisite`**
 
-1. Significant column that usually starts with "Signficaint .." containing a '+' sign for protein groups that are significantly changed at a certain FDR (usually 5%). 
+1. Significant column that usually starts with "Significant .." containing a '+' sign for protein groups that are significantly changed at a certain FDR (usually 5%). 
 2. MitoCarta 3.0 List that contains an indication if a protein of the protein group is part of the MitoCarta3.0 repository. 
 
 **`Categorical Countplot`**
