@@ -150,11 +150,18 @@ In hierarchical clustering, the labels will be directly written next the row and
 
 ## Receiver Boxes
 
-The receiver boxes are used to select the columns of your data that should be used for plotting. There are two different types of *receiver boxes*, namely; **Numeric** and **Categories**. This seems confusing, since there are three available data types in Instant Clue: Numeric Floats, Integers, and Categories. Categories are used to split the data by their categorical levels/values. As an example, using the Iris.txt example dataset and performing the following steps:
+The receiver boxes are used to select the columns of your data that should be used for plotting. There are two different types of *receiver boxes*, namely; **Numeric** and **Categories**. This might seem confusing since there are three available data types in Instant Clue: Numeric Floats, Integers, and Categories. Categories are used to split the data by their categorical levels/values. 
+
+<img src="https://github.com/hnolCol/instantclue/assets/24191910/ad85c158-6a89-4d6e-8a5f-42185803dbed" width="80%"/>
+
+
+As an example, using the Iris.txt example dataset and performing the following steps:
 1. Drag & Drop the numeric float column *sepal_length* into the **Numeric** receiver box. A boxplot will be shown. 
 2. Drag & Drop the categorical column *class* into the **Categories** receiver box. A boxplot displaying the distribution of *sepal_length* divided into the three unique *class* levels: Iris-setosa, Iris-versicolor and Iris-virginica will be displayed. 
 
-Let's explore why it there is not **Integer** receiver box. As discussed above, numeric float columns can also be drag & dropped into the **Numeric** receiver box, while Categorical columns can exclusively be drag & dropped into the **Categories** receiver box. For Integers however there is no such strict separation.  
+Let's explore why there is not **Integer** receiver box. As discussed above, numeric float columns can also be drag & dropped into the **Numeric** receiver box, while Categorical columns can exclusively be drag & dropped into the **Categories** receiver box. For Integers however there is no such strict separation.  
+
+
 
 
 ## Figure Frame
