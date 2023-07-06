@@ -56,8 +56,18 @@ Alternatively, upload the data into InstantClue. Next to the data frame name, th
 <details>
 <summary>Number of protein groups quantified in each sample </summary>
 
+**`Introduction`**
+
+A protein group is quantified in a sample if its value is not zero or NaN in log2 transformed intensities. It is worth counting the number of quantified proteins in each sample to highlight the quality of the proteomics data and exclude any dramatic outlier (e.g. similar values for the number of quantified proteins across all samples indicate that sample processing and measurement were of constant quality across the complete dataset. Noteworthy, it also does not exclude the presence of outliers.)
+
+**`Prerequisite`**
+
+1. Result file containing log2 transformed intensities (usually in a range from 10-35, if the data contains a 0 or value greater than 10^5 it is unlikely that your data were log2 transformed. In that case, please select all intensity columns and go to **Value  Transformation** .. *Logarithmic* .. *log2*. 
+
+**`Step-by-step`**
 
 **`Boxplot Summary Data`**
+
 The easiest way to get this number is to perform a boxplot analysis and extract the values from there. 
 1. Drag & Drop the log2 LFQ intensity columns onto the numeric receiver box. 
 2. Click on the boxplot icon on the right side (if not activated yet).
@@ -65,6 +75,23 @@ The easiest way to get this number is to perform a boxplot analysis and extract 
 4. Noteworthy, you can use the context menu to copy the data into Excel. 
 
 Conveniently, you also get more information about the log2 LFQ intensity distribution and the normalization (equal distribution across samples).
+
+**`Count valid values in columns`**
+
+1. Select all log2 LFQ intensity columns
+2. Right-click and find in the context menu: *Column operation* .. *Counting* .. *Count valid values in columns*
+3. This will create a new data frame attached to the data frame selection. The name starts with 'Counts(fileName)'
+4. Drag & Drop the column '#Valid' into the numeric receiver box and the column 'Column Names' into the categorical receiver box. 
+
+**`Result`**
+You can either just report the numbers in a table or you can plot the number of valid values in barplot as shown here:
+The result should look like this (in this example: TutorialData02.txt using the count valid values function); the sample names on the x-axis and the number of valid values on the y-axis
+<img src="https://github.com/hnolCol/instantclue/assets/24191910/bd882564-07bb-4927-846e-eaec8095ee0c" width="60%"/>
+
+For sample numbers above 50, it might be recommended to use a boxplot simply showing the distribution of the number of quantified proteins.
+
+> It is expected that the number of quantified proteins varies between 150-300 protein groups throughout a project. If you find a strong outlier (more than 1000 protein groups from the median for example). Please use other analysis tools such as PCA or correlation matrix to investigate if this sample should be excluded from the analysis. 
+
 
 </details>
 
