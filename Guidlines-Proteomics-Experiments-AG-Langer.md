@@ -21,6 +21,7 @@ The MitoCube app will notify you when your samples were processed, measured, and
 # Analyzing and visualize data
 In this section, we will focus on reporting the results and analyzing the data (first steps). The guidelines should help you to collect fundamental information about your proteomics data and present a standardized way of data presentation in the lab. For more sophisticated statistics and analysis steps, please contact us. 
 Once you received the results file (usually named as YYYYMMDD_<ID>_<MitoCubeID>_basefile.xlsx), you can start using InstantClue or any other software. It is recommended to collect the graphs and statistics in a presentation. 
+If you have never used InstantClue please take a look at the [GUI introduction](https://github.com/hnolCol/instantclue/wiki/Graphical-User-Interface) and/or contact us for a brief introduction. 
 
 ## Step 1. Basic Statistics
 
@@ -38,9 +39,9 @@ In the next slide, you may report key figures that you can extract from the resu
 * Number of protein groups detected
 * Number of protein groups quantified in each sample
 * Number of protein groups quantified in all samples
-* Number of MitoCarta 3.0 and MitoCop (Human) proteins detected
+* Number of MitoCarta 3.0 and MitoCop (Human) proteins detected/identified
 * Number of significantly regulated protein groups in each pairwise condition (if multiple) or ANOVA significant.
-* Number of significant MitoCarta protein groups (e.g. overlap between significant and MitoCarta 3.0) 
+* Number of significantly different MitoCarta protein groups (e.g. overlap between significant and MitoCarta 3.0) 
 
 
 ```Please find detailed instructions below for each statistic.```
@@ -70,17 +71,45 @@ Conveniently, you also get more information about the log2 LFQ intensity distrib
 <details>
 <summary>Number of protein groups quantified in all samples</summary>
 
+
+**`Introduction`**
+
+A protein group is quantified in a sample if its value is not zero or NaN in log2 transformed intensities. The relative number of protein groups quantified in all samples versus the total number of protein groups (in at least one sample) provides a quick estimate of how *complete* your data is (referred to as *Data completeness*) which is often reported in proteomics studies to highlight that the identified significantly regulated protein groups are based on a high-quality dataset (e.g. many values were used to access the fold change and the p-value/FDR). 
+
+**`Prerequisite`**
+
+1. Result file containing log2 transformed intensities (usually in a range from 10-35, if the data contains a 0 or value greater than 10^5 it is unlikely that your data were log2 transformed. In that case, please select all intensity columns and go to **Value  Transformation** .. *Logarithmic* .. *log2*. 
+
+**`Step-by-step`**
+
+
 **`Filtering Rows Containing NaN in any Column`**
 
 Delete all non-valid (e.g. NaN) containing rows and count the number.
 1. Select all log2 LFQ columns (named as your samples) in the **Numeric Floats** data treeview. 
 2. Right-click to open the context menu, and find the sub-menu **Filter** .. **NaN Filter (Rows)**..**Any==NaN** (**`Any`** indicates that any cell may contain a NaN, in contrast, **`All`** indicates that all cells must be NaN to filter out the specific row. 
 
-Please note that the filtering will delete the rows and not create a new data frame, hence you might have to reload the data.
-Alternatively, you can count the valid values per row using:
+Please note that the filtering will **delete** the rows and not create a new data frame, hence you might have to reload the data.
+**`Counting valid values per row.`**
+Alternatively, you can count the valid values per row using. This is not recommended for more than 30 samples:
 
 1. Select all log2 LFQ columns
 2. Find the context menu **Column Operation** .. **Counting* .. *Count valid values in row (Selection)* which create a new column in the Integer treeview. Named as *Count(sample1,sample2...)* containing the number of valid values in each row. 
+3. Change the column type to *Categorical* to plot a categorical count plot by selecting the added column (Count(..)) and navigating in the context menu to *Column operation* .. *Change data type** .. *Categorical*.
+4. Drag & drop the column into the categorical receiver box (make sure there is no column in the numeric receiver box). 
+5. Investigate the count plot which provides detailed information about the quantification profiles
+
+**`Result`**
+
+Please report the number as _total number of protein groups_ / _protein groups quantified in all samples_
+
+> **Newly added in version 0.12.1**. The new version provides a function by selecting log2 LFQ columns, then right-click to open the context menu: *Column operation* .. *Counting* .. *Count valid values in rows (Frequency)*, which will provide a frequency table of the number of valid values. Please check the example below using Tutorial Data 02.txt and *9* LFQ intensity columns.
+>
+> <img width="486" alt="image" src="https://github.com/hnolCol/instantclue/assets/24191910/41e9f393-3a2c-4b6b-9278-84019589b578">
+>
+>The table shows that 1345 (40.98%) protein groups were fully quantified (e.g. 9/9), while 790 (24.07%) protein groups had just a single value (e.g. quantified in a single sample). Please note that these data were derived from an immunoprecipitation experiment. For a whole proteome project, the values are expected to be much higher (around 80-90% fully quantified).
+
+
 </details>
 
 
@@ -94,9 +123,36 @@ Alternatively, you can count the valid values per row using:
 <details>
 <summary>Number of significant MitoCarta protein groups (e.g. overlap between significant and MitoCarta 3.0)</summary>
 
-**`Categorical Countplot`**
+**`Introduction`**
 
-The categorical count plot allows us to visualize the counts of categorical values. It consists of three different plots (marplot visualizing the counts for the specific combinations. The combinations of categorical values of different columns are visualized using a line-point combination at the bottom of the plot.
+To identify the number of significantly regulated protein groups that are also part of the MitoCartao3.0 we are going to use the categorical countplot. The following requirements (prerequisite) are required to follow these steps. If they are missing in your table, please contact us. 
+
+**`Prerequisite`**
+
+1. Significant column that usually starts with "Signficaint .." containing a '+' sign for protein groups that are significantly changed at a certain FDR (usually 5%). 
+2. MitoCarta 3.0 List that contains an indication if a protein of the protein group is part of the MitoCarta3.0 repository. 
+
+**`Categorical Countplot`**
+> The categorical count plot allows us to visualize the counts of categorical values. It consists of three different plots:
+> 1. top barplot visualizing the counts of the categorical group given in the chart below.
+> 2. Line-point plot providing the combination of categorical values. If a single categorical column is used, there will be only circles indicating the respective categorical value. 
+> 3. right-bar plot visualizing the total group size of the categorical value in a specific column.
+
+**`Step-by-step`**
+
+1. Drag & drop the `Significant` column to the categorical receiver box. Make sure that there are no columns in the numeric receiver box.
+2. Click on the categorical countplot on the right side if it does not show up automatically. The number of significantly regulated protein groups is visualized.
+3. Drag & drop the MitoCarta 3.0 column to the categorical receiver box. 
+
+
+**`Result`**
+
+The result should look like this (desired results/numbers are indicated)
+
+<img src="https://github.com/hnolCol/instantclue/assets/24191910/3405d662-a331-462f-8f18-71a824f0d26c" width = "850"/>
+
+Please note that this analysis is not limited to the MitoCarta3.0 column but can be used for any categorical annotation columns. 
+
 
 
 </details>
