@@ -214,12 +214,16 @@ This will create a new dataset and adds the before-assigned groupings to the dat
 
 Example follows...
 
-The PCA analysis allows you to a) determine if your grouped samples cluster together, b) if there are outliers that separate from the rest of the samples of the same group and c) identify which grouping has the biggest effect on the proteome. 
+The PCA analysis allows you to a) determine if your grouped samples cluster together, b) if there are outliers that separate from the rest of the samples of the same group and c) identify which grouping (Time, Genotype,...) has the biggest effect on the proteome. 
+
+As an alternative, you can also perform a Linear Discriminant Analysis (LDA) which aims to maximize the variance between groups and is, therefore, a supervised method. Please see this [YouTube video](https://www.youtube.com/watch?v=azXCzI57Yfc) for an overview of the LDA technique. Noteworthy, LDA was introduced in version 0.12.1 and will utilize the currently selected grouping - please check if the version if you cannot find it (ContextMenu; **Value Transformation** .. **Dimensional reduction** .. **Linear Discriminant analysis**. We will expand the analysis for multiple groupings in the future. 
 
 ## Step 4. Volcano plots 
 
-### Introduction
+**`Introduction`**
+
 A **volcano plot** is a 2D scatter plot using the log2 fold change as the x-axis and the -log10 p-value on the y-axis. The name originates from the fact the proteins that are strongly up- or down-regulated (high absolute log2 fold change) and have a low p-value (more significant) will appear in the top-left (down) and top-right(up) corners. While the volcano plot is an extremely powerful tool to visualize a pairwise comparison it is in general limited to two conditions (e.g. KO vs WT). You can combine multiple volcano plots to incorporate multiple comparisons, however for the illustration of numerous conditions it is not suited.
+
 
 In your baseFile Excel file, you will find the pairwise comparisons usually consisting of 4 columns (usually identifiable by a block of colors). These columns get the suffix with the comparison, for example, KO_WT => meaning log2(KO/WT). Hence a log2 fold change below 0 means that the value in WT is higher (the ratio KO/WT is below 1) indicating the protein is down-regulated in KO compared to WT. Conversely, a log2 fold change above 0 would indicate upregulation in the KO condition. 
 Columns you should find in your baseFile: 
@@ -249,9 +253,17 @@ Before, we move on to actually plotting a volcano plot, a short introduction abo
 
 The FDR is calculated based on a permutation-based approach indicating that the group labels (e.g. KO vs WT) are permutated from which a null distribution is derived. 
 
-### 
+**`Step-by-step`**
 
-### Color/Size coding
+**`Volcano-plot mode (Scatter plot)`**#
+
+The volcano plot mode can be activated using the context menu of a scatter plot (right-click on the chart). The reason why it was introduced is that even though you can plot various scatter plots next to each other, the color and size encoding cannot be different for individual plots. Hence you can specify the significance columns (containing a '+' sign for significance) for all scatter plots (or their combinations by dragging multiple significant columns leading to complicated legends especially if combined with other information such as the MitoCarta3.0 repository).
+Hence the volcano plot mode offers:
+
+* Setting a significant column (must contain the significance string definable in Settings, by default '+') for each scatter plot individually.
+* X axis is centered by default around 0 
+* Define additional color columns (e.g. columns used to color the points such as MitoCarta3.0)
+
 
 
 ## Step 5. Heatmap 
