@@ -310,6 +310,7 @@ We do **not** recommend filtering directly for MitoCarta3.0 proteins but rather 
 <details><summary>log2FoldChange</summary>
 
 **`Introduction`**
+
 In this normalization strategy, we are focusing on displaying the log2 fold change by normalizing each row to the median of a specific group. The input for the heatmap is the log2 LFQ intensity matrix (labeled as your samples). Then we normalize all data to the median of a certain group (for example WT-Control) for each row by subtracting each value in a row by the row median of that group. This will yield a matrix that consists of log2-fold changes to the specific group. (Of note, due to the log2 LFQ intensities and the log rule: log(a) - log(b) = log(a/b), the subtraction results in the log2 fold change. In more detail, assume the following table with three WTs and three samples for KO. First, we calculate the Median of WT-Ctrl for each row. Then, from each value subtract the median. The values that were used to calculate the median (e.g. the normalization value) should be close to 0. Please note that this normalization strategy, similar to the Z-Score normalization, is independent of the initial abundance value (log2 LFQ intensity). 
 
 |Protein|WT-Ctrl_01|WT-Ctrl_02|WT-Ctrl_03|KO1_01|KO1_02|KO1_03|**Median WT-Ctrl**|norm_WT-Ctrl_01|norm_WT-Ctrl_02|norm_WT-Ctrl_03|norm_KO1_01|norm_KO1_02|norm_KO1_03|
@@ -320,11 +321,30 @@ In this normalization strategy, we are focusing on displaying the log2 fold chan
 |P4     |29.30     |29.23     |29.89     |30.2  |31    |30.8  |**29.30**         |0.00           |\-0.07         |0.59           |0.90       |1.70       |1.50       |
 |       |          |          |          |      |      |      |              |               |               |               |           |           |           |
 
+
 **`How to perform the normalization in Instant Clue.`**
 
+`Using the row-wise calculations dialog`
+
+Please note that the "Value transformation in place" options does not have any affect on the calculations performed here even though it would be possible and might change in the future. 
+
+1. Decide on a normalization group (for example CTRL, 0H)
+2. Select **all log2 LFQ columns** including the control column that you would like to use for the heatmap. Noteworthy, compared to the Z-Score you do not have to recalculate the the normalized values if you leave some samples out except when you remove columns that are in the group that should be used for normalization. 
+3. Use the **Row wise calculation** from the context menu as shown below
+
+<img src="https://github.com/hnolCol/instantclue/assets/24191910/eebdf902-d440-4197-9e88-255e0c836b74" width=40% />
+
+4.  A dialog window will appear showing all the selected columns in a table. Moreover, you can pick from a variety of metrics including mean, medians and operators such as **subtracting** and **division**. 
+5.  Select **Subtracting** as the operator.
+6.  Find **Median** and click on select, and select the column names that are part of the control group.
+7.  Click on the little + sign to assign the median selection to the selected columns, please select **use for all** since we want to subtract the median of the control group from **each column**. 
+
+`Using the Normalization(row) - to specific group`
 
 
-**`Challenges.`**
+
+
+**`Challenges`**
 
 In the case of multiple groupings and groups (e.g. Treatment, Genotype) it is quite tricky to pick a suitable normalization value. You can in principle use multiple normalization groups (for example WT-ctrl and KO-Ctrl, when you have a treatment grouping in addition) but then you will lose the information between WT and KO Ctrls since they will both be normalized to their medians. In addition, labeling that in a heatmap might be challenging. In general, all values in a heatmap should be normalized in the exact same way to make the colors in the different columns comparable. 
 
