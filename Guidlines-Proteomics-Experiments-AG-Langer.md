@@ -33,9 +33,9 @@ If you have never used InstantClue please take a look at the [GUI introduction](
 ## Useful Links
 
 Before we start diving into the detailed guidelines to analyze proteomics data using Instant Clue, here is a collection of links that can help you in the analysis and interpretation of your omics data. 
-* [Uniport](https://www.uniprot.org) includes protein information such as GO annotations, sequences, SNPs as well as disease annotations, Alpha Fold structures, and many more. 
+* [Uniprot](https://www.uniprot.org) includes protein information such as GO annotations, sequences, SNPs as well as disease annotations, Alpha Fold structures, and many more. 
 * [Human protein atlas](https://www.proteinatlas.org) - abundance / peptide information. 
-* [Fireworks](https://bio.tools/fireworks) - co essentiality analysis based on CRISPR screens.
+* [Fireworks](https://bio.tools/fireworks) - co-essentiality analysis based on CRISPR screens.
 * [PRIDE](https://www.ebi.ac.uk/pride/) Proteomics data repository including peptide information and MS spectra. You can also download raw files which can be reprocessed. 
 * [Reactome](https://reactome.org) Pathway collection.
 
