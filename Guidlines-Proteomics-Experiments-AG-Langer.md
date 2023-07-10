@@ -17,11 +17,28 @@ General recommendations for whole cell proteome and mito enriched fraction exper
 
 The MitoCube app will notify you when your samples were processed, measured, and analyzed using proteomics software such as MaxQuant, Spectronaut, or DIA-NN. 
 
+# Content
+1.  [Basic Statistics](https://github.com/hnolCol/instantclue/wiki/Guidlines-Proteomics-Experiments-AG-Langer#step-1-basic-statistics)
+2.  [Groupings](https://github.com/hnolCol/instantclue/wiki/Guidlines-Proteomics-Experiments-AG-Langer#step-2-groupings)
+3.  [Principal Component Analysis](https://github.com/hnolCol/instantclue/wiki/Guidlines-Proteomics-Experiments-AG-Langer#step-3-principal-component-analysis)
+4.  [Volcanp plot](https://github.com/hnolCol/instantclue/wiki/Guidlines-Proteomics-Experiments-AG-Langer#step-4-volcano-plots)
+5.  [Heatmapo](https://github.com/hnolCol/instantclue/wiki/Guidlines-Proteomics-Experiments-AG-Langer#step-5-heatmap)
+6.  [1D Pathway Enrichment](https://github.com/hnolCol/instantclue/wiki/Guidlines-Proteomics-Experiments-AG-Langer#step-1d-enrichment)
 
 # Analyzing and visualize data
 In this section, we will focus on reporting the results and analyzing the data (first steps). The guidelines should help you to collect fundamental information about your proteomics data and present a standardized way of data presentation in the lab. For more sophisticated statistics and analysis steps, please contact us. 
 Once you received the results file (usually named as YYYYMMDD_<ID>_<MitoCubeID>_basefile.xlsx), you can start using InstantClue or any other software. It is recommended to collect the graphs and statistics in a presentation. 
 If you have never used InstantClue please take a look at the [GUI introduction](https://github.com/hnolCol/instantclue/wiki/Graphical-User-Interface) and/or contact us for a brief introduction. 
+
+## Useful Links
+
+Before we start diving into the detailed guidelines to analyze proteomics data using Instant Clue, here is a collection of links that can help you in the analysis and interpretation of your omics data. 
+* [Uniport](https://www.uniprot.org) includes protein information such as GO annotations, sequences, SNPs as well as disease annotations, Alpha Fold structures, and many more. 
+* [Human protein atlas](https://www.proteinatlas.org) - abundance / peptide information. 
+* [Fireworks](https://bio.tools/fireworks) - co essentiality analysis based on CRISPR screens.
+* [PRIDE](https://www.ebi.ac.uk/pride/) Proteomics data repository including peptide information and MS spectra. You can also download raw files which can be reprocessed. 
+ 
+
 
 ## Step 1. Basic Statistics
 
