@@ -37,7 +37,7 @@ Before we start diving into the detailed guidelines to analyze proteomics data u
 * [Human protein atlas](https://www.proteinatlas.org) - abundance / peptide information. 
 * [Fireworks](https://bio.tools/fireworks) - co essentiality analysis based on CRISPR screens.
 * [PRIDE](https://www.ebi.ac.uk/pride/) Proteomics data repository including peptide information and MS spectra. You can also download raw files which can be reprocessed. 
- 
+* [Reactome](https://reactome.org) Pathway collection.
 
 
 ## Step 1. Basic Statistics
