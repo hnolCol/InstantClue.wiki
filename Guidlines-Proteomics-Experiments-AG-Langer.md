@@ -302,7 +302,7 @@ here are some ideas and examples. In general aim for a maximum of 200-300 rows i
 2. 2W ANOVA - Interaction p-value. If you have multiple groupings, an N-WAY ANOVA (or equivalent model to incorporate multiple groupings) should be calculated. Let's assume you have a Genotype Grouping (WT vs KO) and a Treatment (CTRL vs DRUG) and you would like to find out which proteins do behave differently to the treatment depending on the genotype. The interaction p-value (Genotype * Treatment) below a certain threshold (for example 0.01) yields a list of proteins which can then be displayed in a heatmap. 
 2. Significant hits in a pairwise comparison. (Please note that in a case of a _simple_ KO vs WT dataset, we highly recommend using the _log2-FC-normalization_ strategy, see below) instead of a Z-Score-based normalization. 
 3. In general, in the case of the existence of a single grouping (e.g. just _Genotype_ **or** just _Time_), we suggest using the log2-normalization strategy. 
-4. Specific regulation criteria based on biological assumptions (e.g. up & significant in one condition but not significant in another condition). 
+4. Specific regulation criteria based on biological assumptions (e.g. up & significant in one condition but not significant in another condition). Please check the [filtering](https://github.com/hnolCol/instantclue/wiki/Filtering) wiki for technical details.
 
 ### Normalization 
 
