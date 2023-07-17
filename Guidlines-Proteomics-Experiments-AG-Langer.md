@@ -282,26 +282,27 @@ Hence the volcano plot mode offers:
 * Define additional color columns (e.g. columns used to color the points such as MitoCarta3.0)
 
 
-
 ## Step 5. Heatmap 
 
 The heatmap is a great tool to visualize multiple conditions. In almost all cases, the rows are normalized to a mean of zero and unit variance ([Z-Score](https://en.wikipedia.org/wiki/Standard_score)). This means that the mean of each row is equal to zero and that a Z-Score of 1 indicates that it is 1 x variance away from the mean. While this normalization is very powerful (otherwise the heatmap would likely not show the change in the samples but rather the abundance of proteins), it is important to note that it **impossible to calculate and visualize the actual fold change** using Z-Scores. This means that depending on the variance protein groups with marginal change can have the same Z-Score as proteins with great folder changes. 
 To illustrate, we have plotted here two genes with G1( log2 fold change > 5) and G2( log2 fold change < 0.3) as a boxplot using the log2 intensity. On the right side, a heatmap using the Z-Score normalized values. 
 ![image](https://github.com/hnolCol/instantclue/assets/24191910/30a25210-5c45-4b88-8816-e6272725421b)
 
-Notably, the Z-Score color code is almost identical to each other even though the fold changes are very different. Therefore, keep in mind that due to the Z-Score Normalization, proteins of the same direction are grouped together but this is not based on the fold change (e.g. the strength of the regulation). If you are interested in showing the fold change this can also be done by using a normalization to a specific group (for example wild-type control). However, in the case of numerous groupings (Genotype and Treatment) this might appropiate to the normalization of an inappropriate group. 
+Notably, the Z-Score color code is almost identical to each other even though the fold changes are very different. Therefore, keep in mind that due to the Z-Score Normalization, proteins of the same direction are grouped together but this is not based on the fold change (e.g. the strength of the regulation). If you are interested in showing the fold change this can also be done by using a normalization to a specific group (for example wild-type control). However, in the case of numerous groupings (Genotype and Treatment) it might be challenging to select an appropriate group. 
 
 ### Should I filter the data before plotting the heatmap? 
 
 In general, yes. Showing the heatmap with all identified proteins is in our view rarely useful. Since only a fraction of the proteins is regulated (usually about 10-20%) you would display 80% non-interesting information in the heatmap. 
 Hence, you should filter based on the question you have and based on the criteria a protein has to fulfill to be a potential candidate. 
-here are some ideas and examples. 
-We do **not** recommend filtering directly for MitoCarta3.0 proteins but rather first check how all proteins behave based on the required criteria and then you may filter for mitochondrial proteins. 
+here are some ideas and examples. In general aim for a maximum of 200-300 rows in a heatmap. 
+
+> We do **not** recommend filtering directly for MitoCarta3.0 proteins but rather first check how all proteins behave based on the required criteria and then you may filter for mitochondrial proteins. 
 
 1. ANOVA significance (What kind of proteins are regulated in any of the conditions?)  
 2. 2W ANOVA - Interaction p-value. If you have multiple groupings, an N-WAY ANOVA (or equivalent model to incorporate multiple groupings) should be calculated. Let's assume you have a Genotype Grouping (WT vs KO) and a Treatment (CTRL vs DRUG) and you would like to find out which proteins do behave differently to the treatment depending on the genotype. The interaction p-value (Genotype * Treatment) below a certain threshold (for example 0.01) yields a list of proteins which can then be displayed in a heatmap. 
-2. Significant hits in a pairwise comparison. (Please note that in a case of a _simple_ KO vs WT dataset, we highly recommend using the _log2-FC-normalization_ strategy, see blow) instead of a Z-Score-based normalization. 
-
+2. Significant hits in a pairwise comparison. (Please note that in a case of a _simple_ KO vs WT dataset, we highly recommend using the _log2-FC-normalization_ strategy, see below) instead of a Z-Score-based normalization. 
+3. In general, in the case of the existence of a single grouping (e.g. just _Genotype_ **or** just _Time_), we suggest using the log2-normalization strategy. 
+4. Specific regulation criteria based on biological assumptions (e.g. up & significant in one condition but not significant in another condition). 
 
 ### Normalization 
 
