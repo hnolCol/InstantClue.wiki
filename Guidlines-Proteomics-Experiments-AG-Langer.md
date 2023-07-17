@@ -212,7 +212,7 @@ These basic statistics provide a first glance at the a) coverage of the proteome
 ## Step 2. Groupings
 
 Before we go on, it is advisable to define some groupings. A grouping assigns Samples to a certain group (for example WT or KO, Control, Drug Treatment). You can find a detailed explanation in [this wiki](https://github.com/hnolCol/instantclue/wiki/Groupings).
-
+It is advisable to save the groupings to JSON (please follow the instruction in the wiki link). Notably, the groupings are not bound to a specific dataset but are maintained. Hence the grouping name must be unique. 
 
 ## Step 3. Principal Component Analysis 
 
@@ -306,7 +306,26 @@ We do **not** recommend filtering directly for MitoCarta3.0 proteins but rather 
 ### Normalization 
 
 
-<details><summary>Z-Score</summary></details>
+<details><summary>Z-Score</summary>
+
+**`Introduction`**
+
+Z-Score normalization (Standard Scaling), also called unit variance, refer to a normalization that transforms the mean of a data array to zero and scales the data to unit variance. Hence, a Z-Score of 1 indicates that this value is 1 unit variance away from the mean, while a Z-score of -2 equals a value that is 2 unit variances smaller than the mean of the original data. The formula is:
+z = (x - u) / s (s = standard deviation, u = mean). For hierarchical clustering, the data rows are often scaled by Z-Score. 
+
+**`Step-by-step`**
+
+To perform a Z-Score transformation, follow the steps:
+1. Select the columns you would like to transform. 
+2. Right-click and find **Value Transformation** .. **Normalization (Row)** .. **Standardise (Z-Score)**. New columns containing the Z-Score transformed values are added to the dataset if you did not enable the **In place value transformation**. (Context menu). 
+
+> **Importantly**, once you calculated the Z-Score it is impossible to transform back to the original data **and** you should show never show only a part of the data (e.g. not all columns that were used to calculate the Z-Score since the mean would not equal zero!!). 
+
+3. Drag and Drop the columns containing the Z-scores to the **Numeric Receiver Box** and select the **heatmap**.
+
+> Tip, in general, we recommend using the in-place transformation, because it allows you to easily display the groupings that were defined in Step 2. However, it is important to note that it will overwrite the data and you cannot go back at the moment. However, you can just reload the dataset and the groupings will be transferred. 
+
+</details>
 <details><summary>log2FoldChange</summary>
 
 **`Introduction`**
