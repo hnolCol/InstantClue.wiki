@@ -290,6 +290,9 @@ To illustrate, we have plotted here two genes with G1( log2 fold change > 5) and
 
 Notably, the Z-Score color code is almost identical to each other even though the fold changes are very different. Therefore, keep in mind that due to the Z-Score Normalization, proteins of the same direction are grouped together but this is not based on the fold change (e.g. the strength of the regulation). If you are interested in showing the fold change this can also be done by using a normalization to a specific group (for example wild-type control). However, in the case of numerous groupings (Genotype and Treatment) it might be challenging to select an appropriate group. 
 
+
+
+
 ### Should I filter the data before plotting the heatmap? 
 
 In general, yes. Showing the heatmap with all identified proteins is in our view rarely useful. Since only a fraction of the proteins is regulated (usually about 10-20%) you would display 80% non-interesting information in the heatmap. 
@@ -371,6 +374,11 @@ In the case of multiple groupings and groups (e.g. Treatment, Genotype) it is qu
 
 
 </details>
+
+
+### Colorpalettes
+
+Please use two-color scales (e.g. Blue-White-Red) for centered data such as fold changes, Z-Scores and one-colors scales (e.g. Blues) for non-centered data such as intensity or -log10 p-values. The Blue(low)-white(0)-red(high) is the standard color pallete in Instant Clue and the lab. 
 
 
 ## Step 1D Enrichment
