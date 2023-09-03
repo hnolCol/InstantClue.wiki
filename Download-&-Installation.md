@@ -1,5 +1,5 @@
 
-To install InstantClue please download the [the latest release](https://github.com/hnolCol/instantclue/releases/latests) for your operating system (Windows or MacOS). 
+To install InstantClue please download the [the latest release](https://github.com/hnolCol/instantclue/releases) for your operating system (Windows or MacOS). 
 
 ## Windows
 
