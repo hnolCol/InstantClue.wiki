@@ -1,6 +1,58 @@
 # btS Tutorial
 
+Welcome to the btS tutorial page. This page covers the main topics of the btS Seminar. 
+InstantClue version 0.12.2 has been used in this tutorial. 
+Throughout the seminar, the available tutorial data within the software are used. Instant Clue has been developed in a proteomics laboratory and hence the software has been developed with the 'omics' science in mind. 
 
-## Video
+## Recording
 
 Once the video is available, a link will be posted here.
+
+## Overview 
+
+The course will cover the following topics. 
+
+**General introduction**
+
+1. Graphical user interface 
+2. Load data into Instant Clue
+3. Chart types
+4. Modifying charts
+
+**Advanced plotting and data analysis**
+1. Hierarchical clustering. 
+2. K-Means clustering.
+3. Dimensional reduction (PCA, UMAP)  
+
+### Vocabulary/ Terminology 
+
+* wide data format means that any feature (such as genes, proteins) are in rows and samples are in columns. The cells represent the quantitative value (abundance). For example:
+
+| ID | Gene name | Sample 1 | Sample 1 |
+|----|----------|-------|-------|
+| 1  | ABC1      | 12    |12.3    |
+| 2  | ABC2   | 14.2  |14.4  |
+| 3  | ABC3   | 16.2 |16.5 |
+
+* In the long data format, there is a single column for the variable (sample & gene name) and the value (abundance).
+
+| ID | Gene name | Sample | Value |
+|----|----------|-------|-------|
+| 1  | ABC1      | 1    |12.3    |
+| 1  | ABC1   | 2  |12.3  |
+| 1  | ABC2   | 1 |14.2 |
+| 1  | ABC2      | 2    |14.4   |
+| 1  | ABC3   | 1  |16.2  |
+| 1  | ABC3   | 2 |16.5 |
+
+
+### 1. Graphical user interface 
+
+### 2. Load data into Instant Clue 
+
+Please find more information about loading txt files and data from Excel [on this page. ](https://github.com/hnolcol/wiki/Load-files)
+> The most common pitfall that results in an error is the incorrect setting of the decimal point. This can be modified in the Settings -> Load Data. 
+
+### 3. Chart types 
+
+
