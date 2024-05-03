@@ -59,3 +59,28 @@ Please find more information about loading txt files and data from Excel [on thi
 ### 3. Chart types 
 
 
+
+
+## Advanced Plotting and Analysis
+
+This section covers chart types that involve more complex calculations including dimensional reduction techniques such as principal component analysis (PCA) and UMAP. 
+
+### Groupings 
+
+
+
+
+### 1. Hierarchical clustering 
+
+Hierarchical clustering has been proven extremely useful in unraveling distinct patterns in data, especially in the case of numerous groups (for example Genotype, Treatment, Time). In this section, we explore the data after extracting statistically significant hits. 
+
+
+
+
+
+
+ 
+
+
+
+
