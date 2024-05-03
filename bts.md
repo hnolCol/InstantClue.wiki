@@ -48,6 +48,9 @@ The course will cover the following topics.
 
 ### 1. Graphical user interface 
 
+Please [be redirected](https://github.com/hnolCol/instantclue/wiki/Graphical-User-Interface) for an introduction to the graphical user interface. 
+
+
 ### 2. Load data into Instant Clue 
 
 Please find more information about loading txt files and data from Excel [on this page. ](https://github.com/hnolcol/wiki/Load-files)
