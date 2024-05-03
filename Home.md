@@ -8,6 +8,10 @@ Please use the sidebar on the right side to navigate through the Wiki.
 
 The original website is [www.instantclue.de](https://www.instantclue.de). To report a bug or request a new feature please use GitHub's [issues](https://github.com/hnolCol/instantclue/issues) and [discussions](https://github.com/hnolCol/instantclue/discussions), respectively.
 
+### btS – Life Sciences Tutorial (Studierendeninitiative e.V.)
+
+[Find here](https://github.com/hnolcol/instantclue/wiki/bts) the accompanying tutorial material to the btS organised Instant Clue course (14.05.2024, online)
+
 ### Guideline for Langer Lab (Proteomics Experiments)
 
 Please visit [the guidelines page](https://github.com/hnolCol/instantclue/wiki/Guidlines-Proteomics-Experiments-AG-Langer) to follow the Langer lab proteomics experiment guidelines on how to report and analyse (first steps) a proteomic experiment. 
