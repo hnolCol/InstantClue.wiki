@@ -74,9 +74,16 @@ The main figure is a way to ensure that charts are aligned and of constant size 
 
 ## Advanced Plotting and Analysis
 
-This section covers chart types that involve more complex calculations including dimensional reduction techniques such as principal component analysis (PCA) and UMAP. 
-
+This section covers chart types that involve more complex calculations including hierarchical clustering and dimensional reduction techniques such as principal component analysis (PCA) and UMAP. 
+For several statistical tests and to easily interpret the generated charts, it is required to define a grouping that are briefly described below.
 ### Groupings 
+
+
+> **Grouping:** A grouping defines a set of columns that belong to a certain group. For example, assume that you have a wide data format (samples in columns) and you have 3 replicates for wild type (WT) and 3 replicates for a knock-out (KO) cell line. Then a grouping defines that the three WT samples and the three KO samples are grouped. This allows the software to compare the two groups (WT vs KO) using statistical tests such as a two-sided t-test. 
+
+The software offers numerous functions to create groups based on the sample names. Instructions are available [here](https://github.com/hnolCol/instantclue/wiki/Groupings) and will be covered in the video.
+
+
 
 
 
