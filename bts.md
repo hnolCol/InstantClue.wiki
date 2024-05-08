@@ -18,6 +18,7 @@ The course will cover the following topics.
 2. Load data into Instant Clue
 3. Chart types
 4. Modifying charts
+5. Main Figure
 
 **Advanced plotting and data analysis**
 1. Hierarchical clustering. 
@@ -58,6 +59,16 @@ Please find more information about loading txt files and data from Excel [on thi
 
 ### 3. Chart types 
 
+There are various chart types available that can be used to explore the data. As mentioned before, the data are added to the receiver boxes using drag & drop which will create a new chart. By default, the software will use the previously used one (and throw an error if the data are not suitable). 
+
+
+
+### 5. Main Figure
+
+The main figure is a way to ensure that charts are aligned and of constant size independent of the screen resolution. Essentially, the 'main figure' is an A4 page that is not resizable. This page is divided into a grid (rows x columns) and an axis can be placed into the grid. Then the chart from the main figure can be exported to a specific axis. Any alterations done to the chart in the main figure do not affect the chart in the main figure. Please see [this page](https://github.com/hnolCol/instantclue/wiki/Main-Figure) for more information. 
+
+
+### 6. Quick Select and Live Graph 
 
 
 
