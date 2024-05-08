@@ -92,7 +92,15 @@ The software offers numerous functions to create groups based on the sample name
 
 Hierarchical clustering has been proven extremely useful in unraveling distinct patterns in data, especially in the case of numerous groups (for example Genotype, Treatment, Time). In this section, we explore the data after extracting statistically significant hits. 
 
+For more details, [read here](https://github.com/hnolCol/instantclue/wiki/Heatmap---Hierarchical-Clustering)
 
+
+
+### 2. K-Means Clustering
+
+K-means clustering is a popular unsupervised machine learning algorithm used for partitioning a dataset into 'k' clusters. It iteratively assigns data points to the nearest cluster centroid and updates the centroids based on the mean of the points in each cluster. This process continues until the centroids no longer change significantly, converging to a solution where data points are clustered based on similarity. In k-means clustering, similarity is typically measured using the Euclidean distance between data points and cluster centroids. The Euclidean distance is calculated as the square root of the sum of squared differences between the coordinates of two points in space. The point is assigned to the cluster with the nearest centroid, which minimizes the Euclidean distance.
+
+Instant Clue offers a one-click option to calculate and visualize clusters defined by the k-means technique. The number of clusters can be defined in the settings. 
 
 
 
