@@ -48,8 +48,9 @@ The course will cover the following topics.
 
 
 ### 1. Graphical user interface 
+Instant Clues plotting functionality is mostly covered by drag & drop gestures which is triggered by using the column headers and the receiver boxes. Please [be redirected](https://github.com/hnolCol/instantclue/wiki/Graphical-User-Interface) for an introduction to the graphical user interface. 
 
-Please [be redirected](https://github.com/hnolCol/instantclue/wiki/Graphical-User-Interface) for an introduction to the graphical user interface. 
+The tutorial will cover the graphical user interface in the very beginning. Most data transformation functions are available from the context menu of the column header tree view (left, see Guid introduction). 
 
 
 ### 2. Load data into Instant Clue 
