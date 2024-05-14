@@ -112,6 +112,8 @@ K-means clustering is a popular unsupervised machine learning algorithm used for
 
 Instant Clue offers a one-click option to calculate and visualize clusters defined by the k-means technique. The number of clusters can be defined in the settings. 
 
+<img width="647" alt="image" src="https://github.com/hnolCol/instantclue/assets/24191910/93a3752c-f218-4b21-a5d4-4e5de0faf1e5">
+
 
 
 ### 3. Dimensional Reduction (PCA, UMAP) 
@@ -124,6 +126,8 @@ Unified Manifold Approximation and Projection (UMAP) is a nonlinear dimensionali
  
 
 ## Frequently asked questions/ Questions from the seminar 
+
+The following questions occurred during the seminar: 
 
 1. 
 
