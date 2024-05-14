@@ -19,6 +19,7 @@ The course will cover the following topics.
 3. Chart types
 4. Modifying charts
 5. Main Figure
+6. Filtering (Categorical, Numerical)
 
 **Advanced plotting and data analysis**
 1. Hierarchical clustering. 
@@ -52,6 +53,10 @@ Instant Clues plotting functionality is mostly covered by drag & drop gestures w
 
 The tutorial will cover the graphical user interface in the very beginning. Most data transformation functions are available from the context menu of the column header tree view (left, see Guid introduction). 
 
+#### Quick Select and Live Graph
+
+The Quick Select and Live Graph widgets were introduced to facilitate the visual analytics capabilities in Instant Clue.  
+You can read [here](https://github.com/hnolCol/instantclue/wiki/Graphical-User-Interface#live-graph) about the function. 
 
 ### 2. Load data into Instant Clue 
 
@@ -68,18 +73,19 @@ Please follow [this link](https://github.com/hnolCol/instantclue/wiki/Plot-Types
 
 The main figure is a way to ensure that charts are aligned and of constant size independent of the screen resolution. Essentially, the 'main figure' is an A4 page that is not resizable. This page is divided into a grid (rows x columns) and an axis can be placed into the grid. Then the chart from the main figure can be exported to a specific axis. Any alterations done to the chart in the main figure do not affect the chart in the main figure. Please see [this page](https://github.com/hnolCol/instantclue/wiki/Main-Figure) for more information. 
 
-
-### 6. Quick Select and Live Graph 
-
-The Quick Select and Live Graph widgets were introduced to facilitate the visual analytics capabilities in Instant Clue.  
-You can read [here](https://github.com/hnolCol/instantclue/wiki/Graphical-User-Interface#live-graph) about the function. 
-
+### 6. Filtering (Categorical, String-based, Numerical)
+#### Numeric
+Filtering is a common procedure in data analysis. Instant Clue offers numeric filtering for Numeric Floats using procedures like 'greater than', 'in-between' or topN selections. [(Filtering)](https://github.com/hnolCol/instantclue/wiki/Filtering)
+In addition, there are two distinct filters for categorical/text data. 
+### Categorical / Text-based
+A category is defined as a fixed term, for example, a GO term ('mitochondria') is considered a categorical. And filtering based on these terms should be exclusively targeting a specific term, for instance, if you subset the data based on the literal string 'mitochondria' then genes annotated with 'mitochondrial inner membrane' would also match the filtering criteria (containing the word 'mitochondria'). Therefore, in Instant Clue these two different types of filtering/matching are called 'Find strings' and 'Categorical Filter'. 
 
 
 ## Advanced Plotting and Analysis
 
 This section covers chart types that involve more complex calculations including hierarchical clustering and dimensional reduction techniques such as principal component analysis (PCA) and UMAP. 
 For several statistical tests and to easily interpret the generated charts, it is required to define a grouping that are briefly described below.
+
 ### Groupings 
 
 
