@@ -71,6 +71,9 @@ The main figure is a way to ensure that charts are aligned and of constant size 
 
 ### 6. Quick Select and Live Graph 
 
+The Quick Select and Live Graph widgets were introduced to facilitate the visual analytics capabilities in Instant Clue.  
+You can read [here](https://github.com/hnolCol/instantclue/wiki/Graphical-User-Interface#live-graph) about the function. 
+
 
 
 ## Advanced Plotting and Analysis
