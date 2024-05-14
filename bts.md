@@ -61,7 +61,7 @@ Please find more information about loading txt files and data from Excel [on thi
 ### 3. Chart types 
 
 There are various chart types available that can be used to explore the data. As mentioned before, the data are added to the receiver boxes using drag & drop which will create a new chart. By default, the software will use the previously used one (and throw an error if the data are not suitable). 
-
+Please follow [this link](https://github.com/hnolCol/instantclue/wiki/Plot-Types) (currently working on it) to get more information about chart types. 
 
 
 ### 5. Main Figure
