@@ -29,11 +29,11 @@ The course will cover the following topics.
 
 * wide data format means that any feature (such as genes, proteins) are in rows and samples are in columns. The cells represent the quantitative value (abundance). For example:
 
-| ID | Gene name | Sample 1 | Sample 1 |
-|----|----------|-------|-------|
-| 1  | ABC1      | 12    |12.3    |
-| 2  | ABC2   | 14.2  |14.4  |
-| 3  | ABC3   | 16.2 |16.5 |
+| ID | Gene name | Sample 1 | Sample 2 | ... | Significant (FDR < 5%) |
+|----|----------|-------|-------|-------|-------|
+| 1  | ABC1      | 12    |12.3   |... |+   |
+| 2  | ABC2   | 14.2  |14.4  |... |-   |
+| 3  | ABC3   | 16.2 |16.5 |... |+   |
 
 * In the long data format, there is a single column for the variable (sample & gene name) and the value (abundance).
 
