@@ -114,6 +114,8 @@ Principal Component Analysis (PCA) is a dimensionality reduction technique used 
 Unified Manifold Approximation and Projection (UMAP) is a nonlinear dimensionality reduction technique used for visualizing and analyzing high-dimensional data in a lower-dimensional space. It preserves **both local and global** structure of the data by modeling the manifold structure. UMAP computes a low-dimensional representation of the data by optimizing the layout of points in the lower-dimensional space to reflect the high-dimensional similarities between data points. It is particularly effective for visualizing complex datasets and capturing nonlinear relationships. Especially the use of UMAP and a density based clustering such as HDBSCAN has been proven to be very powerful in detection of clusters. Nevertheless, both methods are sensitive to changes in the settings (min_dist, n_neighbors) and the position of the data in the manifold as well as the cluster size might not mean anything. If you are interested in testing UMAP please be invited to go through [this blog post](https://pair-code.github.io/understanding-umap/).
  
 
+## Frequently asked questions/ Questions from the seminar 
 
+1. 
 
 
