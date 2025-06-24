@@ -4,7 +4,7 @@ This page provides guidelines when analyzing proteomics experiments.
 # Submission
 This section covers briefly the submission process in the langer lab. 
 Please discuss your experiments before the initial submission.
-Sample submissions are handled in the MitoCube web application. Please visit https://app.mitocube.com. You will receive a dataID (random string) as a unique identifier. 
+Sample submissions are handled in the MitoCube web application. Please visit https:/mitocube.age.mpg.com. You will receive a dataID (random string) as a unique identifier. 
 
 General recommendations for whole cell proteome and mito enriched fraction experiments. 
 
